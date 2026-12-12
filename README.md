@@ -56,10 +56,9 @@ Heroes specializing in luck or morale spells get +2 more at Basic and +1 more at
 - **Bless / Curse**: damage above maximum (Bless) or below minimum (Curse)
     - Basic: +/-1 at 40 SP
     - Advanced / Expert: +/-1 at 10, +/-2 at 30, +/-3 at 50 SP
-- **Slayer**: extra damage against any enemy. Specialists get more per hero level
+- **Slayer (mass at Expert)**: extra damage against any enemy. Specialists get more per hero level
     - Basic: +9 -> 14% damage
-    - Advanced: +18 -> 28% damage
-    - Expert: +18 -> 28% damage, all your units
+    - Advanced / Expert: +18 -> 28% damage
 - **Frenzy**: how much of the unit's Defense becomes Attack (grows up to 30 SP)
     - Basic: 90 -> 120%
     - Advanced: 135 -> 180%
