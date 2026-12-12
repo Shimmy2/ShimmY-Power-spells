@@ -1,0 +1,390 @@
+{
+  "power_spells": {
+    "8": {
+      "none": "{Dimension Door}\n\nYou may teleport your hero to an unoccupied location on the adventure map in hero visibility zone. Can cast once per day.",
+      "basic": "{Basic Dimension Door}\n\nYou may teleport your hero to an unoccupied location on the adventure map in hero visibility zone. Can cast once per day.",
+      "advanced": "{Advanced Dimension Door}\n\nYou may teleport your hero to an unoccupied location on the adventure map in hero visibility zone. Can cast twice per day.",
+      "expert": "{Expert Dimension Door}\n\nYou may teleport your hero to an unoccupied location on the adventure map in hero visibility zone. Can cast twice per day."
+    },
+    "10": {
+      "none": "{Quicksand}\n\nRandomly places @count@ small patches of quicksand on the battlefield which are only visible to the caster and creatures native to the terrain. Walking into quicksand ends a non-flying unit's movement for the turn and makes the quicksand visible to all.",
+      "basic": "{Basic Quicksand}\n\nRandomly places @count@ small patches of quicksand on the battlefield which are only visible to the caster and creatures native to the terrain. Walking into quicksand ends a non-flying unit's movement for the turn and makes the quicksand visible to all.",
+      "advanced": "{Advanced Quicksand}\n\nRandomly places @count@ small patches of quicksand on the battlefield which are only visible to the caster and creatures native to the terrain. Walking into quicksand ends a non-flying unit's movement for the turn and makes the quicksand visible to all.",
+      "expert": "{Expert Quicksand}\n\nRandomly places @count@ small patches of quicksand on the battlefield which are only visible to the caster and creatures native to the terrain. Walking into quicksand ends a non-flying unit's movement for the turn and makes the quicksand visible to all."
+    },
+    "11": {
+      "none": "{Land Mine}\n\nRandomly places @count@ small areas of landmines on the battlefield which are only visible to the caster and creatures native to the terrain. It inflicts (Spell Power x @damage@ + @value@) damage to any unit walking over it, and disappears.\n",
+      "basic": "{Basic Land Mine}\n\nRandomly places @count@ small areas of landmines on the battlefield which are only visible to the caster and creatures native to the terrain. It inflicts (Spell Power x @damage@ + @value@) damage to any unit walking over it, and disappears.\n",
+      "advanced": "{Advanced Land Mine}\n\nRandomly places @count@ small areas of landmines on the battlefield which are only visible to the caster and creatures native to the terrain. It inflicts (Spell Power x @damage@ + @value@) damage to any unit walking over it, and disappears.\n",
+      "expert": "{Expert Land Mine}\n\nRandomly places @count@ small areas of landmines on the battlefield which are only visible to the caster and creatures native to the terrain. It inflicts (Spell Power x @damage@ + @value@) damage to any unit walking over it, and disappears.\n"
+    },
+    "12": {
+      "none": "{Force Field}\n\nPlaces a 2-hex Force Field on the battlefield at a point specified by the caster. Movement through these hexes is blocked.@first@",
+      "basic": "{Basic Force Field}\n\nPlaces a 2-hex Force Field on the battlefield at a point specified by the caster. Movement through these hexes is blocked.@first@",
+      "advanced": "{Advanced Force Field}\n\nPlaces a 3-hex Force Field on the battlefield at a point specified by the caster. Movement through these hexes is blocked.@first@",
+      "expert": "{Expert Force Field}\n\nPlaces a 3-hex Force Field on the battlefield at a point specified by the caster. Movement through these hexes is blocked.@first@"
+    },
+    "13": {
+      "none": "{Fire Wall}\n\nPlaces a 2-hex wildfire on the battlefield at a point specified by the caster. Any units passing through the wall take (Spell Power x @damage@ + @value@) damage.\n",
+      "basic": "{Basic Fire Wall}\n\nPlaces a 2-hex wildfire on the battlefield at a point specified by the caster. Any units passing through the wall take (Spell Power x @damage@ + @value@) damage.\n",
+      "advanced": "{Advanced Fire Wall}\n\nPlaces a 3-hex wildfire on the battlefield at a point specified by the caster. Any units passing through the wall take (Spell Power x @damage@ + @value@) damage.\n",
+      "expert": "{Expert Fire Wall}\n\nPlaces a 3-hex wildfire on the battlefield at a point specified by the caster. Any units passing through the wall take (Spell Power x @damage@ + @value@) damage.\n"
+    },
+    "14": {
+      "none": "{Earthquake}\n\nRandomly damages @value@ sections of castle wall, gate or tower in combat.\n\nDeals @damage@ damage to each.",
+      "basic": "{Basic Earthquake}\n\nRandomly damages @value@ sections of castle wall, gate or tower in combat.\n\nDeals @damage@ damage to each.",
+      "advanced": "{Advanced Earthquake}\n\nRandomly damages @value@ sections of castle wall, gate or tower in combat.\n\nDeals @damage@ damage to each.",
+      "expert": "{Expert Earthquake}\n\nRandomly damages @value@ sections of castle wall, gate or tower in combat.\n\nDeals @damage@ damage to each."
+    },
+    "15": {
+      "none": "{Magic Arrow}\n\nCauses a bolt of magical energy to strike the selected enemy unit. Inflicts (Spell Power x @damage@ + @value@) damage.\n",
+      "basic": "{Basic Magic Arrow}\n\nCauses a bolt of magical energy to strike the selected enemy unit. Inflicts (Spell Power x @damage@ + @value@) damage.\n",
+      "advanced": "{Advanced Magic Arrow}\n\nCauses a bolt of magical energy to strike the selected enemy unit. Inflicts (Spell Power x @damage@ + @value@) damage.\n",
+      "expert": "{Expert Magic Arrow}\n\nCauses a bolt of magical energy to strike the selected enemy unit. Inflicts (Spell Power x @damage@ + @value@) damage.\n"
+    },
+    "16": {
+      "none": "{Ice Bolt}\n\nIce drains the body heat from the selected enemy unit. Inflicts (Spell Power x @damage@ + @value@) damage.\n",
+      "basic": "{Basic Ice Bolt}\n\nIce drains the body heat from the selected enemy unit. Inflicts (Spell Power x @damage@ + @value@) damage.\n",
+      "advanced": "{Advanced Ice Bolt}\n\nIce drains the body heat from the selected enemy unit. Inflicts (Spell Power x @damage@ + @value@) damage.\n",
+      "expert": "{Expert Ice Bolt}\n\nIce drains the body heat from the selected enemy unit. Inflicts (Spell Power x @damage@ + @value@) damage.\n"
+    },
+    "17": {
+      "none": "{Lightning Bolt}\n\nCauses a bolt of lightning to strike the selected enemy unit. It takes (Spell Power x @damage@ + @value@) damage.\n",
+      "basic": "{Basic Lightning Bolt}\n\nCauses a bolt of lightning to strike the selected enemy unit. It takes (Spell Power x @damage@ + @value@) damage.\n",
+      "advanced": "{Advanced Lightning Bolt}\n\nCauses a bolt of lightning to strike the selected enemy unit. It takes (Spell Power x @damage@ + @value@) damage.\n",
+      "expert": "{Expert Lightning Bolt}\n\nCauses a bolt of lightning to strike the selected enemy unit. It takes (Spell Power x @damage@ + @value@) damage.\n"
+    },
+    "18": {
+      "none": "{Implosion}\n\nInflicts (Spell Power x @damage@ + @value@) damage to a single enemy creature stack.\n",
+      "basic": "{Basic Implosion}\n\nInflicts (Spell Power x @damage@ + @value@) damage to a single enemy creature stack.\n",
+      "advanced": "{Advanced Implosion}\n\nInflicts (Spell Power x @damage@ + @value@) damage to a single enemy creature stack.\n",
+      "expert": "{Expert Implosion}\n\nInflicts (Spell Power x @damage@ + @value@) damage to a single enemy creature stack.\n"
+    },
+    "19": {
+      "none": "{Chain Lightning}\n\nFires a bolt of lightning at the selected enemy unit for (Spell Power x @damage@ + @value@) damage which then travels to the nearest adjacent unit, inflicting half damage each time. Strikes four units.\n",
+      "basic": "{Basic Chain Lightning}\n\nFires a bolt of lightning at the selected enemy unit for (Spell Power x @damage@ + @value@) damage which then travels to the nearest adjacent unit, inflicting half damage each time. Strikes four units.\n",
+      "advanced": "{Advanced Chain Lightning}\n\nFires a bolt of lightning at the selected enemy unit for (Spell Power x @damage@ + @value@) damage which then travels to the nearest adjacent unit, inflicting half damage each time. Strikes five units.\n",
+      "expert": "{Expert Chain Lightning}\n\nFires a bolt of lightning at the selected enemy unit for (Spell Power x @damage@ + @value@) damage which then travels to the nearest adjacent unit, inflicting half damage each time. Strikes five units.\n"
+    },
+    "20": {
+      "none": "{Frost Ring}\n\nIce drains the body heat of any units adjacent to the target location. Each unit takes (Spell Power x @damage@ + @value@) damage. Target hex is unaffected.\n",
+      "basic": "{Basic Frost Ring}\n\nIce drains the body heat of any units adjacent to the target location. Each unit takes (Spell Power x @damage@ + @value@) damage. Target hex is unaffected.\n",
+      "advanced": "{Advanced Frost Ring}\n\nIce drains the body heat of any units adjacent to the target location. Each unit takes (Spell Power x @damage@ + @value@) damage. Target hex is unaffected.\n",
+      "expert": "{Expert Frost Ring}\n\nIce drains the body heat of any units adjacent to the target location. Each unit takes (Spell Power x @damage@ + @value@) damage. Target hex is unaffected.\n"
+    },
+    "21": {
+      "none": "{Fireball}\n\nCauses the selected target to burst into flames, inflicting (Spell Power x @damage@ + @value@) fire damage to the target and any units adjacent to target location.\n",
+      "basic": "{Basic Fireball}\n\nCauses the selected target to burst into flames, inflicting (Spell Power x @damage@ + @value@) fire damage to the target and any units adjacent to target location.\n",
+      "advanced": "{Advanced Fireball}\n\nCauses the selected target to burst into flames, inflicting (Spell Power x @damage@ + @value@) fire damage to the target and any units adjacent to target location.\n",
+      "expert": "{Expert Fireball}\n\nCauses the selected target to burst into flames, inflicting (Spell Power x @damage@ + @value@) fire damage to the target and any units adjacent to target location.\n"
+    },
+    "22": {
+      "none": "{Inferno}\n\nCauses a huge blast of fire to strike the selected target and any units 1 and 2 hexes away from target location. Each unit takes (Spell Power x @damage@ + @value@) damage. Don't be near this when it goes off!\n",
+      "basic": "{Basic Inferno}\n\nCauses a huge blast of fire to strike the selected target and any units 1 and 2 hexes away from target location. Each unit takes (Spell Power x @damage@ + @value@) damage. Don't be near this when it goes off!\n",
+      "advanced": "{Advanced Inferno}\n\nCauses a huge blast of fire to strike the selected target and any units 1 and 2 hexes away from target location. Each unit takes (Spell Power x @damage@ + @value@) damage. Don't be near this when it goes off!\n",
+      "expert": "{Expert Inferno}\n\nCauses a huge blast of fire to strike the selected target and any units 1 and 2 hexes away from target location. Each unit takes (Spell Power x @damage@ + @value@) damage. Don't be near this when it goes off!\n"
+    },
+    "23": {
+      "none": "{Meteor Shower}\n\nCauses a meteor shower to rain down on the selected target and any units adjacent to target location. Each unit takes (Spell Power x @damage@ + @value@) damage.\n",
+      "basic": "{Basic Meteor Shower}\n\nCauses a meteor shower to rain down on the selected target and any units adjacent to target location. Each unit takes (Spell Power x @damage@ + @value@) damage.\n",
+      "advanced": "{Advanced Meteor Shower}\n\nCauses a meteor shower to rain down on the selected target and any units adjacent to target location. Each unit takes (Spell Power x @damage@ + @value@) damage.\n",
+      "expert": "{Expert Meteor Shower}\n\nCauses a meteor shower to rain down on the selected target and any units adjacent to target location. Each unit takes (Spell Power x @damage@ + @value@) damage.\n"
+    },
+    "24": {
+      "none": "{Death Ripple}\n\nSends a wave of death across the battlefield which damages all living units for (Spell Power x @damage@ + @value@) hit points.\n",
+      "basic": "{Basic Death Ripple}\n\nSends a wave of death across the battlefield which damages all living units for (Spell Power x @damage@ + @value@) hit points.\n",
+      "advanced": "{Advanced Death Ripple}\n\nSends a wave of death across the battlefield which damages all living units for (Spell Power x @damage@ + @value@) hit points.\n",
+      "expert": "{Expert Death Ripple}\n\nSends a wave of death across the battlefield which damages all living units for (Spell Power x @damage@ + @value@) hit points.\n"
+    },
+    "25": {
+      "none": "{Destroy Undead}\n\nAttempts to destroy any undead creatures on the battlefield. Each undead unit takes (Spell Power x @damage@ + @value@) damage.\n",
+      "basic": "{Basic Destroy Undead}\n\nAttempts to destroy any undead creatures on the battlefield. Each undead unit takes (Spell Power x @damage@ + @value@) damage.\n",
+      "advanced": "{Advanced Destroy Undead}\n\nAttempts to destroy any undead creatures on the battlefield. Each undead unit takes (Spell Power x @damage@ + @value@) damage.\n",
+      "expert": "{Expert Destroy Undead}\n\nAttempts to destroy any undead creatures on the battlefield. Each undead unit takes (Spell Power x @damage@ + @value@) damage.\n"
+    },
+    "26": {
+      "none": "{Armageddon}\n\nRains fire down upon the battlefield, damaging all units for (Spell Power x @damage@ + @value@) hit points.\n",
+      "basic": "{Basic Armageddon}\n\nRains fire down upon the battlefield, damaging all units for (Spell Power x @damage@ + @value@) hit points.\n",
+      "advanced": "{Advanced Armageddon}\n\nRains fire down upon the battlefield, damaging all units for (Spell Power x @damage@ + @value@) hit points.\n",
+      "expert": "{Expert Armageddon}\n\nRains fire down upon the battlefield, damaging all units for (Spell Power x @damage@ + @value@) hit points.\n"
+    },
+    "27": {
+      "none": "{Shield}\n\nShields a selected friendly unit, reducing the amount of damage received from hand-to-hand attacks by @value@%.",
+      "basic": "{Basic Shield}\n\nShields a selected friendly unit, reducing the amount of damage received from hand-to-hand attacks by @value@%.",
+      "advanced": "{Advanced Shield}\n\nShields a selected friendly unit, reducing the amount of damage received from hand-to-hand attacks by @value@%.",
+      "expert": "{Expert Shield}\n\nShields all friendly units, reducing the amount of damage received from hand-to-hand attacks by @value@%."
+    },
+    "28": {
+      "none": "{Air Shield}\n\nShields a selected friendly unit, reducing the amount of damage received from ranged attacks by @value@%.",
+      "basic": "{Basic Air Shield}\n\nShields a selected friendly unit, reducing the amount of damage received from ranged attacks by @value@%.",
+      "advanced": "{Advanced Air Shield}\n\nShields a selected friendly unit, reducing the amount of damage received from ranged attacks by @value@%.",
+      "expert": "{Expert Air Shield}\n\nShields all friendly units, reducing the amount of damage received from ranged attacks by @value@%."
+    },
+    "29": {
+      "none": "{Fire Shield}\n\nCast on a friendly unit, it does not provide any additional protection, but any enemy making hand-by-hand attack through the fire shield will suffer damage equal to @value@% of what it inflicts.",
+      "basic": "{Basic Fire Shield}\n\nCast on a friendly unit, it does not provide any additional protection, but any enemy making hand-by-hand attack through the fire shield will suffer damage equal to @value@% of what it inflicts.",
+      "advanced": "{Advanced Fire Shield}\n\nCast on a friendly unit, it does not provide any additional protection, but any enemy making hand-by-hand attack through the fire shield will suffer damage equal to @value@% of what it inflicts.",
+      "expert": "{Expert Fire Shield}\n\nCast on a friendly unit, it does not provide any additional protection, but any enemy making hand-by-hand attack through the fire shield will suffer damage equal to @value@% of what it inflicts."
+    },
+    "30": {
+      "none": "{Protection from Air}\n\nProtects the selected friendly unit, reducing damage received from Air spells by @value@%.",
+      "basic": "{Basic Protection from Air}\n\nProtects the selected friendly unit, reducing damage received from Air spells by @value@%.",
+      "advanced": "{Advanced Protection from Air}\n\nProtects the selected friendly unit, reducing damage received from Air spells by @value@%.",
+      "expert": "{Expert Protection from Air}\n\nProtects all friendly units, reducing damage received from Air spells by @value@%."
+    },
+    "31": {
+      "none": "{Protection from Fire}\n\nProtects the selected friendly unit, reducing damage received from Fire spells by @value@%.",
+      "basic": "{Basic Protection from Fire}\n\nProtects the selected friendly unit, reducing damage received from Fire spells by @value@%.",
+      "advanced": "{Advanced Protection from Fire}\n\nProtects the selected friendly unit, reducing damage received from Fire spells by @value@%.",
+      "expert": "{Expert Protection from Fire}\n\nProtects all friendly units, reducing damage received from Fire spells by @value@%."
+    },
+    "32": {
+      "none": "{Protection from Water}\n\nProtects the selected friendly unit, reducing damage received from Water spells by @value@%.",
+      "basic": "{Basic Protection from Water}\n\nProtects the selected friendly unit, reducing damage received from Water spells by @value@%.",
+      "advanced": "{Advanced Protection from Water}\n\nProtects the selected friendly unit, reducing damage received from Water spells by @value@%.",
+      "expert": "{Expert Protection from Water}\n\nProtects all friendly units, reducing damage received from Water spells by @value@%."
+    },
+    "33": {
+      "none": "{Protection from Earth}\n\nProtects the selected friendly unit, reducing damage received from Earth spells by @value@%.",
+      "basic": "{Basic Protection from Earth}\n\nProtects the selected friendly unit, reducing damage received from Earth spells by @value@%.",
+      "advanced": "{Advanced Protection from Earth}\n\nProtects the selected friendly unit, reducing damage received from Earth spells by @value@%.",
+      "expert": "{Expert Protection from Earth}\n\nProtects all friendly units, reducing damage received from Earth spells by @value@%."
+    },
+    "34": {
+      "none": "{Anti-Magic}\n\nProtects the selected friendly unit from all 1-3 level spells.@first@",
+      "basic": "{Basic Anti-Magic}\n\nProtects the selected friendly unit from all 1-3 level spells.@first@",
+      "advanced": "{Advanced Anti-Magic}\n\nProtects the selected friendly unit from all 1-4 level spells.@first@",
+      "expert": "{Expert Anti-Magic}\n\nProtects the selected friendly unit from all spells.@first@"
+    },
+    "35": {
+      "none": "{Dispel}\n\nRemoves all spells and effects from a friendly unit.@second@",
+      "basic": "{Basic Dispel}\n\nRemoves all spells and effects from a friendly unit.@second@",
+      "advanced": "{Advanced Dispel}\n\nRemoves all spells and effects from a friendly or hostile unit.@first@@second@",
+      "expert": "{Expert Dispel}\n\nRemoves all spells and effects from all units on the battlefield and destroys all magic obstacles.@first@@second@"
+    },
+    "36": {
+      "none": "{Magic Mirror}\n\nReflects hostile spells from selected friendly unit towards a random enemy creature @value@% of the time.",
+      "basic": "{Basic Magic Mirror}\n\nReflects hostile spells from selected friendly unit towards a random enemy creature @value@% of the time.",
+      "advanced": "{Advanced Magic Mirror}\n\nReflects hostile spells from selected friendly unit towards a random enemy creature @value@% of the time.",
+      "expert": "{Expert Magic Mirror}\n\nReflects hostile spells from all friendly units towards a random enemy creature @value@% of the time."
+    },
+    "37": {
+      "none": "{Cure}\n\nRemoves all negative spells and effects and heals (Spell Power x 5 + @value@) hit points on the selected friendly unit.\n",
+      "basic": "{Basic Cure}\n\nRemoves all negative spells and effects and heals (Spell Power x 5 + @value@) hit points on the selected friendly unit.\n",
+      "advanced": "{Advanced Cure}\n\nRemoves all negative spells and effects and heals (Spell Power x 5 + @value@) hit points on the selected friendly unit.\n",
+      "expert": "{Expert Cure}\n\nRemoves all negative spells and effects and heals (Spell Power x 5 + @value@) hit points on all friendly units.\n"
+    },
+    "38": {
+      "none": "{Resurrection}\n\nResurrects units in the selected friendly group of living creatures until the end of the battle by restoring (Spell Power x @damage@ + @value@) hit points to the target.\n",
+      "basic": "{Basic Resurrection}\n\nResurrects units in the selected friendly group of living creatures until the end of the battle by restoring (Spell Power x @damage@ + @value@) hit points to the target.\n",
+      "advanced": "{Advanced Resurrection}\n\nResurrects units in the selected friendly group of living creatures permanently by restoring (Spell Power x @damage@ + @value@) hit points to the target.\n",
+      "expert": "{Expert Resurrection}\n\nResurrects units in the selected friendly group of living creatures permanently by restoring (Spell Power x @damage@ + @value@) hit points to the target.\n"
+    },
+    "39": {
+      "none": "{Animate Dead}\n\nRe-animates any destroyed undead in the selected friendly group by restoring (Spell Power x @damage@ + @value@) hit points to the target.\n",
+      "basic": "{Basic Animate Dead}\n\nRe-animates any destroyed undead in the selected friendly group by restoring (Spell Power x @damage@ + @value@) hit points to the target.\n",
+      "advanced": "{Advanced Animate Dead}\n\nRe-animates any destroyed undead in the selected friendly group by restoring (Spell Power x @damage@ + @value@) hit points to the target.\n",
+      "expert": "{Expert Animate Dead}\n\nRe-animates any destroyed undead in the selected friendly group by restoring (Spell Power x @damage@ + @value@) hit points to the target.\n"
+    },
+    "40": {
+      "none": "{Sacrifice}\n\nPermanently destroys a friendly living creature group in order to resurrect another friendly living creature group. Resurrection power is ((Spell Power + Sacrificed Troop's Creature Base Health + @value@) x Number of Creatures Sacrificed) hit points.",
+      "basic": "{Basic Sacrifice}\n\nPermanently destroys a friendly living creature group in order to resurrect another friendly living creature group. Resurrection power is ((Spell Power + Sacrificed Troop's Creature Base Health + @value@) x Number of Creatures Sacrificed) hit points.",
+      "advanced": "{Advanced Sacrifice}\n\nPermanently destroys a friendly living creature group in order to resurrect another friendly living creature group. Resurrection power is ((Spell Power + Sacrificed Troop's Creature Base Health + @value@) x Number of Creatures Sacrificed) hit points.",
+      "expert": "{Expert Sacrifice}\n\nPermanently destroys a friendly living creature group in order to resurrect another friendly living creature group. Resurrection power is ((Spell Power + Sacrificed Troop's Creature Base Health + @value@) x Number of Creatures Sacrificed) hit points."
+    },
+    "41": {
+      "none": "{Bless}\n\nCauses the selected friendly unit to inflict maximum damage in combat.@second@@first@ Removes Curse effect. Does not affect undead.",
+      "basic": "{Basic Bless}\n\nCauses the selected friendly unit to inflict maximum damage in combat.@second@@first@ Removes Curse effect. Does not affect undead.",
+      "advanced": "{Advanced Bless}\n\nCauses the selected friendly unit to inflict maximum damage in combat.@second@@first@ Removes Curse effect. Does not affect undead.",
+      "expert": "{Expert Bless}\n\nCauses all friendly units to inflict maximum damage in combat.@second@@first@ Removes Curse effect. Does not affect undead."
+    },
+    "42": {
+      "none": "{Curse}\n\nCauses the selected enemy unit to inflict minimum damage in combat.@second@@first@ Removes Bless effect. Does not affect undead.",
+      "basic": "{Basic Curse}\n\nCauses the selected enemy unit to inflict minimum damage in combat.@second@@first@ Removes Bless effect. Does not affect undead.",
+      "advanced": "{Advanced Curse}\n\nCauses the selected enemy unit to inflict minimum damage in combat.@second@@first@ Removes Bless effect. Does not affect undead.",
+      "expert": "{Expert Curse}\n\nCauses all enemy units to inflict minimum damage in combat.@second@@first@ Removes Bless effect. Does not affect undead."
+    },
+    "43": {
+      "none": "{Bloodlust}\n\nIncreases the hand-to-hand attack strength of the selected friendly unit by @value@.",
+      "basic": "{Basic Bloodlust}\n\nIncreases the hand-to-hand attack strength of the selected friendly unit by @value@.",
+      "advanced": "{Advanced Bloodlust}\n\nIncreases the hand-to-hand attack strength of the selected friendly unit by @value@.",
+      "expert": "{Expert Bloodlust}\n\nIncreases the hand-to-hand attack strength of all friendly units by @value@."
+    },
+    "44": {
+      "none": "{Precision}\n\nIncreases the attack strength of the selected friendly unit ranged attack by @value@.",
+      "basic": "{Basic Precision}\n\nIncreases the attack strength of the selected friendly unit ranged attack by @value@.",
+      "advanced": "{Advanced Precision}\n\nIncreases the attack strength of the selected friendly unit ranged attack by @value@.",
+      "expert": "{Expert Precision}\n\nIncreases the attack strength of any friendly units ranged attack by @value@."
+    },
+    "45": {
+      "none": "{Weakness}\n\nReduces the selected enemy unit's attack strength by @value@.",
+      "basic": "{Basic Weakness}\n\nReduces the selected enemy unit's attack strength by @value@.",
+      "advanced": "{Advanced Weakness}\n\nReduces the selected enemy unit's attack strength by @value@.",
+      "expert": "{Expert Weakness}\n\nReduces the attack strength of all enemy units by @value@."
+    },
+    "46": {
+      "none": "{Stone Skin}\n\nIncreases the selected friendly unit's defense strength by @value@.",
+      "basic": "{Basic Stone Skin}\n\nIncreases the selected friendly unit's defense strength by @value@.",
+      "advanced": "{Advanced Stone Skin}\n\nIncreases the selected friendly unit's defense strength by @value@.",
+      "expert": "{Expert Stone Skin}\n\nIncreases the defense strength of all friendly units by @value@."
+    },
+    "47": {
+      "none": "{Disrupting Ray}\n\nReduces the selected enemy unit's defense strength by @value@. A single enemy may be targeted multiple times by this spell.",
+      "basic": "{Basic Disrupting Ray}\n\nReduces the selected enemy unit's defense strength by @value@. A single enemy may be targeted multiple times by this spell.",
+      "advanced": "{Advanced Disrupting Ray}\n\nReduces the selected enemy unit's defense strength by @value@. A single enemy may be targeted multiple times by this spell.",
+      "expert": "{Expert Disrupting Ray}\n\nReduces the selected enemy unit's defense strength by @value@. A single enemy may be targeted multiple times by this spell."
+    },
+    "48": {
+      "none": "{Prayer}\n\nBestows a +@value@ bonus to the attack strength, defense strength and speed of the selected friendly unit.",
+      "basic": "{Basic Prayer}\n\nBestows a +@value@ bonus to the attack strength, defense strength and speed of the selected friendly unit.",
+      "advanced": "{Advanced Prayer}\n\nBestows a +@value@ bonus to the attack strength, defense strength and speed of the selected friendly unit.",
+      "expert": "{Expert Prayer}\n\nBestows a +@value@ bonus to the attack strength, defense strength and speed of all friendly units."
+    },
+    "49": {
+      "none": "{Mirth}\n\nMind spell. Increases the selected friendly unit's morale by @value@.",
+      "basic": "{Basic Mirth}\n\nMind spell. Increases the selected friendly unit's morale by @value@.",
+      "advanced": "{Advanced Mirth}\n\nMind spell. Increases the selected friendly unit's morale by @value@.",
+      "expert": "{Expert Mirth}\n\nMind spell. Increases the morale of all friendly units by @value@."
+    },
+    "50": {
+      "none": "{Sorrow}\n\nMind spell. Reduces the morale of the selected enemy unit by @value@.",
+      "basic": "{Basic Sorrow}\n\nMind spell. Reduces the morale of the selected enemy unit by @value@.",
+      "advanced": "{Advanced Sorrow}\n\nMind spell. Reduces the morale of the selected enemy unit by @value@.",
+      "expert": "{Expert Sorrow}\n\nMind spell. Reduces the morale of all enemy units by @value@."
+    },
+    "51": {
+      "none": "{Fortune}\n\nIncreases the selected friendly unit's luck by @value@.",
+      "basic": "{Basic Fortune}\n\nIncreases the selected friendly unit's luck by @value@.",
+      "advanced": "{Advanced Fortune}\n\nIncreases the selected friendly unit's luck by @value@.",
+      "expert": "{Expert Fortune}\n\nIncreases the luck of all friendly units by @value@."
+    },
+    "52": {
+      "none": "{Misfortune}\n\nReduces the luck of the selected enemy unit by @value@.",
+      "basic": "{Basic Misfortune}\n\nReduces the luck of the selected enemy unit by @value@.",
+      "advanced": "{Advanced Misfortune}\n\nReduces the luck of the selected enemy unit by @value@.",
+      "expert": "{Expert Misfortune}\n\nReduces the luck of all enemy units by @value@."
+    },
+    "53": {
+      "none": "{Haste}\n\nIncreases the speed of the selected friendly unit by @value@. Removes Slow effect.",
+      "basic": "{Basic Haste}\n\nIncreases the speed of the selected friendly unit by @value@. Removes Slow effect.",
+      "advanced": "{Advanced Haste}\n\nIncreases the speed of the selected friendly unit by @value@. Removes Slow effect.",
+      "expert": "{Expert Haste}\n\nIncreases the speed of all friendly units by @value@. Removes Slow effect."
+    },
+    "54": {
+      "none": "{Slow}\n\nReduces the speed of the selected enemy unit by @value@%. Removes Haste effect.",
+      "basic": "{Basic Slow}\n\nReduces the speed of the selected enemy unit by @value@%. Removes Haste effect.",
+      "advanced": "{Advanced Slow}\n\nReduces the speed of the selected enemy unit by @value@%, then adds +1. Removes Haste effect.",
+      "expert": "{Expert Slow}\n\nReduces the speed of all enemy units by @value@%, then adds +1. Removes Haste effect."
+    },
+    "55": {
+      "none": "{Slayer}\n\nIncreases the selected friendly unit's attack damage by @value@%.",
+      "basic": "{Basic Slayer}\n\nIncreases the selected friendly unit's attack damage by @value@%.",
+      "advanced": "{Advanced Slayer}\n\nIncreases the selected friendly unit's attack damage by @value@%.",
+      "expert": "{Expert Slayer}\n\nIncreases the attack damage of all friendly units by @value@%."
+    },
+    "56": {
+      "none": "{Frenzy}\n\nMind spell. Selected friendly troop intentionally lowers its defenses to 0 to increase the ferocity of its attack. Bonus to attack strength is @value@% of unit's former defense.@first@@second@",
+      "basic": "{Basic Frenzy}\n\nMind spell. Selected friendly troop intentionally lowers its defenses to 0 to increase the ferocity of its attack. Bonus to attack strength is @value@% of unit's former defense.@first@@second@",
+      "advanced": "{Advanced Frenzy}\n\nMind spell. Selected friendly troop intentionally lowers its defenses to 0 to increase the ferocity of its attack. Bonus to attack strength is @value@% of unit's former defense.@first@@second@",
+      "expert": "{Expert Frenzy}\n\nMind spell. Selected friendly troop intentionally lowers its defenses to 0 to increase the ferocity of its attack. Bonus to attack strength is @value@% of unit's former defense.@first@@second@"
+    },
+    "57": {
+      "none": "{Titan's Lightning Bolt}\n\nSummons a powerful lightning bolt, dealing (Spell Power x @damage@) points of damage to selected enemy unit at no spell cost to the spellcaster.\n",
+      "basic": "{Basic Titan's Lightning Bolt}\n\nSummons a powerful lightning bolt, dealing (Spell Power x @damage@) points of damage to selected enemy unit at no spell cost to the spellcaster.\n",
+      "advanced": "{Advanced Titan's Lightning Bolt}\n\nSummons a powerful lightning bolt, dealing (Spell Power x @damage@) points of damage to selected enemy unit at no spell cost to the spellcaster.\n",
+      "expert": "{Expert Titan's Lightning Bolt}\n\nSummons a powerful lightning bolt, dealing (Spell Power x @damage@) points of damage to selected enemy unit at no spell cost to the spellcaster.\n"
+    },
+    "58": {
+      "none": "{Counterstrike}\n\nThe selected friendly unit gains @value@ additional retaliation attacks each round.@first@",
+      "basic": "{Basic Counterstrike}\n\nThe selected friendly unit gains @value@ additional retaliation attacks each round.@first@",
+      "advanced": "{Advanced Counterstrike}\n\nThe selected friendly unit gains @value@ additional retaliation attacks each round.@first@",
+      "expert": "{Expert Counterstrike}\n\nAll friendly units gain @value@ additional retaliation attacks each round.@first@"
+    },
+    "59": {
+      "none": "{Berserk}\n\nMind spell. The targeted unit will randomly attack the nearest unit, be it friend or foe. Damage dealt is reduced by @value@%.",
+      "basic": "{Basic Berserk}\n\nMind spell. The targeted unit will randomly attack the nearest unit, be it friend or foe. Damage dealt is reduced by @value@%.",
+      "advanced": "{Advanced Berserk}\n\nMind spell. The targeted unit as well as units adjacent to the target location will randomly attack the nearest units, be they friends or foes. Damage dealt is reduced by @value@%.",
+      "expert": "{Expert Berserk}\n\nMind spell. The targeted unit as well as any units 1 and 2 hexes away from target location will randomly attack the nearest units, be they friends or foes. Damage dealt is reduced by @value@%."
+    },
+    "60": {
+      "none": "{Hypnotize}\n\nMind spell. Puts the selected enemy unit of not more than (Spell Power x @damage@ + @value@) Health temporarily under your control. Hypnotize lasts @count@ turns.\n",
+      "basic": "{Basic Hypnotize}\n\nMind spell. Puts the selected enemy unit of not more than (Spell Power x @damage@ + @value@) Health temporarily under your control. Hypnotize lasts @count@ turns.\n",
+      "advanced": "{Advanced Hypnotize}\n\nMind spell. Puts the selected enemy unit of not more than (Spell Power x @damage@ + @value@) Health temporarily under your control. Hypnotize lasts @count@ turns.\n",
+      "expert": "{Expert Hypnotize}\n\nMind spell. Puts the selected enemy unit of not more than (Spell Power x @damage@ + @value@) Health temporarily under your control. Hypnotize lasts @count@ turns.\n"
+    },
+    "61": {
+      "none": "{Forgetfulness}\n\nMind spell. Half of the selected enemy ranged unit forgets to use its attack.@first@@second@",
+      "basic": "{Basic Forgetfulness}\n\nMind spell. Half of the selected enemy ranged unit forgets to use its attack.@first@@second@",
+      "advanced": "{Advanced Forgetfulness}\n\nMind spell. Causes the selected enemy ranged unit to forget to use its ranged attack in combat. Half of unit also forgets to use hand-to-hand attack.@first@@second@",
+      "expert": "{Expert Forgetfulness}\n\nMind spell. Causes all enemy ranged troops to forget to use their ranged attack in combat. Half of each unit also forgets to use hand-to-hand attack.@first@@second@"
+    },
+    "62": {
+      "none": "{Blind}\n\nSelected enemy unit is blinded and unable to act until attacked. When attacked, it retaliates at 50% strength. Blind lasts @count@ turns.",
+      "basic": "{Basic Blind}\n\nSelected enemy unit is blinded and unable to act until attacked. When attacked, it retaliates at 50% strength. Blind lasts @count@ turns.",
+      "advanced": "{Advanced Blind}\n\nSelected enemy unit is blinded and unable to act until attacked. When attacked, it retaliates at 25% strength. Blind lasts @count@ turns.",
+      "expert": "{Expert Blind}\n\nSelected enemy unit is blinded and unable to act until attacked. It does not retaliate when attacked. Blind lasts @count@ turns."
+    },
+    "63": {
+      "none": "{Teleport}\n\nTeleports any friendly unit to an unoccupied spot on the battlefield. Troop cannot teleport over walls or moats.@first@",
+      "basic": "{Basic Teleport}\n\nTeleports any friendly unit to an unoccupied spot on the battlefield. Troop cannot teleport over walls or moats.@first@",
+      "advanced": "{Advanced Teleport}\n\nTeleports any friendly unit to an unoccupied spot on the battlefield. Troop cannot teleport over walls.@first@",
+      "expert": "{Expert Teleport}\n\nTeleports any friendly unit to any unoccupied spot on the battlefield.@first@"
+    },
+    "65": {
+      "none": "{Clone}\n\nClones creatures of levels 1-5.@first@@second@",
+      "basic": "{Basic Clone}\n\nClones creatures of levels 1-5.@first@@second@",
+      "advanced": "{Advanced Clone}\n\nClones creatures of levels 1-6.@first@@second@",
+      "expert": "{Expert Clone}\n\nClones creatures of any level.@first@@second@"
+    },
+    "66": {
+      "none": "{Summon Fire Elemental}\n\nAllows you to summon (Spell Power x 2) fire elementals at your edge of the battlefield. Elementals will serve you until the end of the battle.@first@",
+      "basic": "{Basic Summon Fire Elemental}\n\nAllows you to summon (Spell Power x 2) fire elementals at your edge of the battlefield. Elementals will serve you until the end of the battle.@first@",
+      "advanced": "{Advanced Summon Fire Elemental}\n\nAllows you to summon (Spell Power x 2.5) fire elementals at your edge of the battlefield. Elementals will serve you until the end of the battle.@first@",
+      "expert": "{Expert Summon Fire Elemental}\n\nAllows you to summon (Spell Power x 3) fire elementals at your edge of the battlefield. Elementals will serve you until the end of the battle.@first@"
+    },
+    "67": {
+      "none": "{Summon Earth Elemental}\n\nAllows you to summon (Spell Power x 2) earth elementals at your edge of the battlefield. Elementals will serve you until the end of the battle.@first@",
+      "basic": "{Basic Summon Earth Elemental}\n\nAllows you to summon (Spell Power x 2) earth elementals at your edge of the battlefield. Elementals will serve you until the end of the battle.@first@",
+      "advanced": "{Advanced Summon Earth Elemental}\n\nAllows you to summon (Spell Power x 2.5) earth elementals at your edge of the battlefield. Elementals will serve you until the end of the battle.@first@",
+      "expert": "{Expert Summon Earth Elemental}\n\nAllows you to summon (Spell Power x 3) earth elementals at your edge of the battlefield. Elementals will serve you until the end of the battle.@first@"
+    },
+    "68": {
+      "none": "{Summon Water Elemental}\n\nAllows you to summon (Spell Power x @damage@) water elementals at your edge of the battlefield. Elementals will serve you until the end of the battle.@first@",
+      "basic": "{Basic Summon Water Elemental}\n\nAllows you to summon (Spell Power x @damage@) water elementals at your edge of the battlefield. Elementals will serve you until the end of the battle.@first@",
+      "advanced": "{Advanced Summon Water Elemental}\n\nAllows you to summon (Spell Power x @damage@) water elementals at your edge of the battlefield. Elementals will serve you until the end of the battle.@first@",
+      "expert": "{Expert Summon Water Elemental}\n\nAllows you to summon (Spell Power x @damage@) water elementals at your edge of the battlefield. Elementals will serve you until the end of the battle.@first@"
+    },
+    "69": {
+      "none": "{Summon Air Elemental}\n\nAllows you to summon (Spell Power x @damage@) air elementals at your edge of the battlefield. Elementals will serve you until the end of the battle.@first@",
+      "basic": "{Basic Summon Air Elemental}\n\nAllows you to summon (Spell Power x @damage@) air elementals at your edge of the battlefield. Elementals will serve you until the end of the battle.@first@",
+      "advanced": "{Advanced Summon Air Elemental}\n\nAllows you to summon (Spell Power x @damage@) air elementals at your edge of the battlefield. Elementals will serve you until the end of the battle.@first@",
+      "expert": "{Expert Summon Air Elemental}\n\nAllows you to summon (Spell Power x @damage@) air elementals at your edge of the battlefield. Elementals will serve you until the end of the battle.@first@"
+    },
+    "spec": {
+      "49": "{Mirth}\n\nMirth cast by this hero further raises morale by 2 more than usual at basic level, and 1 more at advanced and expert levels.",
+      "50": "{Sorrow}\n\nSorrow cast by this hero further lowers morale by 2 more than usual at basic level, and 1 more at advanced and expert levels.",
+      "51": "{Fortune}\n\nFortune cast by this hero further raises luck by 2 more than usual at basic level, and 1 more at advanced and expert levels.",
+      "52": "{Misfortune}\n\nMisfortune cast by this hero further lowers luck by 2 more than usual at basic level, and 1 more at advanced and expert levels."
+    },
+    "extra": {
+      "counter": " Its retaliations deal +@percent@% damage.",
+      "teleport_defense": " The unit gains +@percent@ Defense until its turn in the next round.",
+      "forget_defense": " Affected units also forget to defend and lose 3 Defense.",
+      "forget_attack": " Affected units also forget how to fight and lose 3 Attack and 3 Defense.",
+      "forget_retaliation": " They forget to retaliate.",
+      "field_health": " All creatures standing next to it gain +@percent@% Health.",
+      "clone_shield": " The clone withstands one hit.",
+      "clone_twin": " Two clones are created. Each clone dies from one hit.",
+      "bless": " It also deals +@percent@% damage for each other positive effect on it.",
+      "curse": " It also deals -@percent@% damage for each other negative effect on it.",
+      "anti_magic": " You can still cast beneficial spells.",
+      "dispel_debuffs": " Negative effects on enemy units remain.",
+      "dispel_buffs": " Positive effects on your own units remain.",
+      "frenzy_return": " It returns to its place after striking.",
+      "frenzy_retaliation": " Enemies cannot retaliate.",
+      "summoned": "\n\nSummons @value@ Elementals.",
+      "bless_flat": " Damage is raised by @value@ above the maximum.",
+      "curse_flat": " Damage is lowered by @value@ below the minimum."
+    }
+  }
+}

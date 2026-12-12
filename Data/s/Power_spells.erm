@@ -1,0 +1,1246 @@
+ZVSE2
+** Created by ShimmY
+
+** Spells scale with the hero's Spell Power (0..50).
+** Texts for the spellbook are in Lang\power_spells.json
+
+!?FU(OnStartOrLoad);
+!!SN:L^kernel32.dll^/?(kernelLibrary:y);
+!!SN:A(kernelLibrary)/^GlobalAlloc^/?(globalAllocFunction:y);
+!!VR(savedV1:y):Sv1;                                  SN:E returns its result in v1
+!!SN:E(globalAllocFunction)/1/64/165888;              81 spells * 4 levels * 512 bytes
+!!VRi^PowerSpells_TextBuffer^:Sv1;
+!!VRv1:S(savedV1);
+!!VRi^PowerSpells_AntiMagicAddress^:S0;
+
+!!SN:L^EraPlugins\erm_hooker.era^/?(hookerLibrary:y);
+!!if&(hookerLibrary)<>0;
+  !!SN:A(hookerLibrary)/^SetHook^/?(setHookFunction:y);
+  !!SN&(setHookFunction):E(setHookFunction)/1/4474568/(PowerSpells_OnCastSpell);          004446C8
+  !!SN&(setHookFunction):E(setHookFunction)/1/5881278/(PowerSpells_DescribeSpell);        0059BDBE
+  !!SN&(setHookFunction):E(setHookFunction)/1/5881779/(PowerSpells_SkipDamageLine);       0059BFB3
+  !!SN&(setHookFunction):E(setHookFunction)/1/4491831/(PowerSpells_SlowSpeed);            00448A37
+  !!SN&(setHookFunction):E(setHookFunction)/1/5899876/(PowerSpells_OnQuicksand);         005A0664
+  !!SN&(setHookFunction):E(setHookFunction)/1/5900358/(PowerSpells_OnLandMine);          005A0846
+  !!SN&(setHookFunction):E(setHookFunction)/1/4472302/(PowerSpells_CloneDamage);         00443DEE
+  !!SN&(setHookFunction):E(setHookFunction)/1/5927762/(PowerSpells_OnCloneCreated);      005A7352
+  !!SN&(setHookFunction):E(setHookFunction)/1/5932378/(PowerSpells_AntiMagicCheck);       005A855A
+  !!SN&(setHookFunction):E(setHookFunction)/1/5932413/(PowerSpells_AntiMagicRestore);     005A857D
+  !!SN&(setHookFunction):E(setHookFunction)/1/5905817/(PowerSpells_OnDisruptingRay);     005A1D99
+  !!SN&(setHookFunction):E(setHookFunction)/1/4470179/(PowerSpells_SlayerDamage);        004435A3
+  !!SN&(setHookFunction):E(setHookFunction)/1/4471694/(PowerSpells_SlayerDamageAI);      00443B8E
+  !!SN&(setHookFunction):E(setHookFunction)/1/5931148/(PowerSpells_OnQuakeStart);        005A808C
+  !!SN&(setHookFunction):E(setHookFunction)/1/5931304/(PowerSpells_OnQuakeDamage);       005A8128
+  !!SN&(setHookFunction):E(setHookFunction)/1/5928224/(PowerSpells_OnSummon);            005A7520
+  !!SN&(setHookFunction):E(setHookFunction)/1/4474395/(PowerSpells_BlindDuration);      0044461B
+  !!SN&(setHookFunction):E(setHookFunction)/1/5906013/(PowerSpells_OnTeleport);         005A1E5D
+  ** remove the original Slayer attack bonus, it is replaced by % damage
+  !!UN:C4465016/1/?i^PowerSpells_SlayerPatch0^ C4465016/1/233;
+  !!UN:C4465016/1/4/?i^PowerSpells_SlayerPatch1^ C4465016/1/4/164;
+  !!UN:C4465016/5/1/?i^PowerSpells_SlayerPatch2^ C4465016/5/1/144;
+!!en;
+
+!!SS(SPELL_SLAYER):Fd|64 Fd~16;                       mass at expert
+!!SS(SPELL_MAGIC_MIRROR):Fd|64 Fd~16;                 mass at expert
+!!SS(SPELL_FORGETFULNESS):Fd|64 Fd~32;                                    Forgetfulness: mass only at expert, as in HotA
+!!SS(SPELL_CURE):E0/10 E1/10 E2/20 E3/40;             + power*5
+!!SS(SPELL_SACRIFICE):E0/10 E1/10 E2/15 E3/20;        (power + creature HP + this) * count
+!!SS(SPELL_DIMENSION_DOOR):E0/1 E1/1 E2/2 E3/2;       casts per day
+
+** level and mage guild chances of Sacrifice: use a new game
+!#FU(PowerSpells_MapSetup):P;
+
+** damage and mana cost: P = per Spell Power, E = fixed damage, C = mana (0..3 = none/basic/adv/exp)
+** OnGameEnter runs after JS - main module, so these values win
+!?FU(OnGameEnter);
+!!SS(SPELL_FIRE_WALL):P15;
+!!SS(SPELL_ARMAGEDDON):P40;
+!!SS(SPELL_LAND_MINE):P15;                                            Land Mine
+!!SS(SPELL_HYPNOTIZE):P40 E0/10 E1/10 E2/20 E3/50;                  Hypnotize
+!!SS(SPELL_FIREBALL):P15;
+!!SS(SPELL_INFERNO):P15 E0/25 E1/25 E2/50 E3/100;
+!!SS(SPELL_FROST_RING):P15 E0/20 E1/20 E2/40 E3/80;
+!!SS(SPELL_ICE_BOLT):E0/20 E1/20 E2/40 E3/80;
+!!SS(SPELL_TITANS_LIGHTNING_BOLT):P60 E0/0 E1/0 E2/0 E3/0;
+!!SS(SPELL_IMPLOSION):P70 C0/35 C1/30 C2/30 C3/30;
+!!SS(SPELL_SACRIFICE):C0/15 C1/12 C2/12 C3/12;
+!!SS(SPELL_EARTHQUAKE):C0/12 C1/9 C2/9 C3/9;
+!!SS(SPELL_FIRE_ELEMENTAL):C0/30 C1/25 C2/25 C3/25;
+!!SS(SPELL_EARTH_ELEMENTAL):C0/30 C1/25 C2/25 C3/25;
+!!SS(SPELL_WATER_ELEMENTAL):C0/30 C1/25 C2/25 C3/25;
+!!SS(SPELL_AIR_ELEMENTAL):C0/30 C1/25 C2/25 C3/25;
+
+** texts for heroes specializing in luck and morale spells
+!!re (hero:y)/0/155;
+  !!HE(hero):X?(specialtyType:y)/?(specialtySpell:y);
+  !!if&(specialtyType)=3/(specialtySpell)>=(SPELL_MIRTH)/(specialtySpell)<=(SPELL_MISFORTUNE);
+    !!SN:H^spec^/(hero)/2/^%T(power_spells.spec.%(specialtySpell))^;
+  !!en;
+!!en;
+
+!?FU(OnGameLeave)&i^PowerSpells_SlayerPatch0^<>0;
+!!UN:C4465016/1/i^PowerSpells_SlayerPatch0^;
+!!UN:C4465016/1/4/i^PowerSpells_SlayerPatch1^;
+!!UN:C4465016/5/1/i^PowerSpells_SlayerPatch2^;
+
+!?FU(PowerSpells_MapSetup);
+!!SS(SPELL_SACRIFICE):L3 H0/13 H1/13 H2/13 H3/13 H4/0 H5/13 H6/13 H7/13 H8/13;
+
+** ===================== SLAYER: % damage instead of the attack bonus =====================
+** x1 = attacking stack pointer, x2 = hook context, x3 = offset of base damage; returns x4 = bonus damage
+!?FU(PowerSpells_SlayerBonus);
+!!VRx4:S0;
+!!VR(stackPointer:y):Sx1;
+!!UN:C(stackPointer)/628/4/?(duration:y);             Slayer duration
+!!FU&(duration)=0:E;
+!!UN:C(stackPointer)/1164/4/?(slayerLevel:y);
+!!VR(savedV1:y):Sv1;
+!!SN:E4465584/2/(stackPointer);                       owner hero
+!!VR(heroPointer:y):Sv1;
+!!VRv1:S(savedV1);
+!!VR(power:y):S0;
+!!if&(heroPointer)<>0;
+  !!UN:C(heroPointer)/26/4/?(heroId:y);
+  !!HE(heroId):Fd/d/?(power)/d;
+!!en;
+!!FU(PowerSpells_GetValues):P(SPELL_SLAYER)/(power)/?(basic:y)/?(advanced:y)/?(expert:y);
+!!VR(percent:y):S(basic);
+!!VR(percent)&(slayerLevel)>=2:S(advanced);
+!!VR(totalPercent:e):S(percent);
+!!if&(heroPointer)<>0;                                specialists get more, per hero level
+  !!HE(heroId):X?(specialtyType:y)/?(specialtySpell:y);
+  !!if&(specialtyType)=3/(specialtySpell)=(SPELL_SLAYER);
+    !!UN:C(heroPointer)/85/2/?(heroLevel:y);
+    !!UN:C(stackPointer)/120/4/?(creatureLevel:y);
+    !!VR(creatureLevel):+1;
+    !!VR(specialtyBonus:e):S(percent) *(heroLevel) :(creatureLevel) *10 :100;
+    !!VR(totalPercent):+(specialtyBonus);
+  !!en;
+!!en;
+!!UN:Cx2/(STRUCT_HOOK_CONTEXT_EBP)/4/?(framePointer:y);
+!!UN:C(framePointer)/x3/4/?(baseDamage:y);
+!!VR(bonusDamage:e):S(baseDamage) *(totalPercent) :100;
+!!VRx4:S(bonusDamage);
+
+!?FU(PowerSpells_SlayerDamage);
+!!UN:Cx1/(STRUCT_HOOK_CONTEXT_ESI)/4/?(stackPointer:y);
+!!FU(PowerSpells_SlayerBonus):P(stackPointer)/x1/8/?(bonus:y);
+!!if&(bonus)<>0;
+  !!UN:Cx1/(STRUCT_HOOK_CONTEXT_EBP)/4/?(framePointer:y);
+  !!UN:C(framePointer)/20/4/d(bonus);
+!!en;
+
+!?FU(PowerSpells_SlayerDamageAI);
+!!UN:Cx1/(STRUCT_HOOK_CONTEXT_EDI)/4/?(stackPointer:y);
+!!FU(PowerSpells_SlayerBonus):P(stackPointer)/x1/12/?(bonus:y);
+!!if&(bonus)<>0;
+  !!UN:Cx1/(STRUCT_HOOK_CONTEXT_EBP)/4/?(framePointer:y);
+  !!UN:C(framePointer)/12/4/d(bonus);
+!!en;
+
+** ===================== EARTHQUAKE: N different wall sections, D damage each =====================
+** x1 = power, x2 = spell level; returns x3 = walls, x4 = damage
+!?FU(PowerSpells_GetEarthquake);
+!!VR(walls:y):S2;
+!!VR(damage:y):S1;
+!!if&x2<=1;
+  !!VR(walls)&x1>=25:S3;
+!!el&x2=2;
+  !!VR(walls):S3;
+  !!VR(walls)&x1>=20:S4;
+  !!VR(damage)&x1>=40:S2;
+!!el;
+  !!VR(walls):S4;
+  !!VR(walls)&x1>=12:S5;
+  !!VR(walls)&x1>=37:S6;
+  !!VR(damage)&x1>=25:S2;
+  !!VR(damage)&x1>=50:S3;
+!!en;
+!!VRx3:S(walls);
+!!VRx4:S(damage);
+
+!?FU(PowerSpells_OnQuakeStart);
+!!UN:Cx1/(STRUCT_HOOK_CONTEXT_EBP)/4/?(framePointer:y);
+!!UN:C(framePointer)/8/4/?i^PowerSpells_QuakeLevel^;
+
+** replaces the random hits chosen by the game, right before the walls are damaged
+!?FU(PowerSpells_OnQuakeDamage);
+!!UN:Cx1/(STRUCT_HOOK_CONTEXT_EBP)/4/?(framePointer:y);
+!!UN:C6919200/4/?(combatManager:y);
+!!VR(sideAddress:y):S(combatManager) +78528;
+!!UN:C(sideAddress)/4/?(side:y);
+!!VR(heroAddress:y):S(side) *4 +(combatManager) +21452;
+!!UN:C(heroAddress)/4/?(heroPointer:y);
+!!FU&(heroPointer)=0:E;
+!!UN:C(heroPointer)/26/4/?(heroId:y);
+!!HE(heroId):Fd/d/?(power:y)/d;
+!!VR(power):F0/50;
+!!FU(PowerSpells_GetEarthquake):P(power)/i^PowerSpells_QuakeLevel^/?(walls:y)/?(damage:y);
+!!re (wall:y)/0/7;
+  !!VR(damageAddress:y):S(wall) *4 +(framePointer) -80;
+  !!UN:C(damageAddress)/4/0;
+!!en;
+!!VR(chosen:y):S0;
+!!VR(savedV1:y):Sv1;
+!!re (pick:y)/1/(walls);
+  !!VR(available:y):S0;                                standing walls not picked yet
+  !!re (wall)/0/7;
+    !!VR(partAddress:y):S(wall) *12 +6536808;
+    !!UN:C(partAddress)/4/?(part:y);
+    !!VR(healthAddress:y):S(part) *4 +(combatManager) +81760;
+    !!UN:C(healthAddress)/4/?(health:y);
+    !!VR(damageAddress):S(wall) *4 +(framePointer) -80;
+    !!UN:C(damageAddress)/4/?(assigned:y);
+    !!VR(available)&(health)>0/(assigned)=0:+1;
+  !!en;
+  !!if&(available)>0;
+    !!VR(lastIndex:y):S(available) -1;
+    !!SN:E5294016/3/0/(lastIndex);                     game Random(min, max), safe for network games
+    !!VR(skip:y):Sv1;
+    !!VR(found:y):S0;
+    !!re (wall)/0/7;
+      !!VR(partAddress):S(wall) *12 +6536808;
+      !!UN:C(partAddress)/4/?(part);
+      !!VR(healthAddress):S(part) *4 +(combatManager) +81760;
+      !!UN:C(healthAddress)/4/?(health);
+      !!VR(damageAddress):S(wall) *4 +(framePointer) -80;
+      !!UN:C(damageAddress)/4/?(assigned);
+      !!if&(health)>0/(assigned)=0/(found)=0;
+        !!if&(skip)=0;
+          !!UN:C(damageAddress)/4/(damage);
+          !!VR(found):S1;
+          !!VR(chosen):+1;
+        !!en;
+        !!VR(skip):-1;
+      !!en;
+    !!en;
+  !!en;
+!!en;
+!!VRv1:S(savedV1);
+!!VR(countAddress:y):S(framePointer) +8;
+!!UN:C(countAddress)/4/(chosen);
+
+** ===================== BLIND / HYPNOTIZE: number of turns grows with Spell Power =====================
+** x1 = power, x2 = spell level; returns x3 = turns
+!?FU(PowerSpells_GetBlindTurns);
+!!VR(turns:y):S2;
+!!if&x2<=1;
+  !!VR(turns)&x1>=40:S3;
+!!el&x2=2;
+  !!VR(turns):S3;
+  !!VR(turns)&x1>=25:S4;
+  !!VR(turns)&x1>=50:S5;
+!!el;
+  !!VR(turns):S4;
+  !!VR(turns)&x1>=15:S5;
+  !!VR(turns)&x1>=30:S6;
+  !!VR(turns)&x1>=45:S7;
+!!en;
+!!VRx3:S(turns);
+
+** start of army::SetSpellInfluence(spell, duration, level, hero): replace the duration of a hero's Blind or Hypnotize (artifacts do not add turns)
+!?FU(PowerSpells_BlindDuration);
+!!UN:Cx1/(STRUCT_HOOK_CONTEXT_EBP)/4/?(framePointer:y);
+!!UN:C(framePointer)/8/4/?(spell:y);
+!!FU&(spell)<>(SPELL_HYPNOTIZE)/(spell)<>(SPELL_BLIND):E;
+!!UN:C(framePointer)/16/4/?(spellLevel:y) C(framePointer)/20/4/?(heroPointer:y);
+!!FU&(heroPointer)=0:E;                               creatures (Unicorns etc.) keep their own duration
+!!UN:C(heroPointer)/26/4/?(heroId:y);
+!!HE(heroId):Fd/d/?(power:y)/d;
+!!VR(power):F0/50;
+!!FU(PowerSpells_GetBlindTurns):P(power)/(spellLevel)/?(turns:y);
+!!VR(durationAddress:y):S(framePointer) +12;
+!!UN:C(durationAddress)/4/(turns);
+
+** ================= LAND MINE / QUICKSAND: their number grows with Spell Power =================
+** x1 = power, x2 = spell level; returns x3 = mines
+!?FU(PowerSpells_GetMineCount);
+!!VR(mines:y):S4;
+!!if&x2<=1;
+  !!VR(mines)&x1>=30:S5;
+!!el&x2=2;
+  !!VR(mines):S6;
+  !!VR(mines)&x1>=25:S7;
+  !!VR(mines)&x1>=50:S8;
+!!el;
+  !!VR(mines):S8;
+  !!VR(mines)&x1>=15:S9;
+  !!VR(mines)&x1>=30:S10;
+  !!VR(mines)&x1>=45:S11;
+!!en;
+!!VRx3:S(mines);
+
+** the game reads the count from its table (00642234) right after this point; ESI = spell level
+!?FU(PowerSpells_OnLandMine);
+!!UN:Cx1/(STRUCT_HOOK_CONTEXT_ESI)/4/?(level:y);
+!!UN:Cx1/(STRUCT_HOOK_CONTEXT_EBP)/4/?(framePointer:y);
+!!UN:C(framePointer)/28/4/?(power:y);
+!!FU(PowerSpells_GetMineCount):P(power)/(level)/?(mines:y);
+!!VR(countAddress:y):S(level) *4 +6562356;
+!!UN:C(countAddress)/4/(mines);
+
+** same numbers for Quicksand, table 00642224
+!?FU(PowerSpells_OnQuicksand);
+!!UN:Cx1/(STRUCT_HOOK_CONTEXT_ESI)/4/?(level:y);
+!!UN:Cx1/(STRUCT_HOOK_CONTEXT_EBP)/4/?(framePointer:y);
+!!UN:C(framePointer)/28/4/?(power:y);
+!!FU(PowerSpells_GetMineCount):P(power)/(level)/?(patches:y);
+!!VR(countAddress:y):S(level) *4 +6562340;
+!!UN:C(countAddress)/4/(patches);
+
+** ============ CLONE: at 25..49 power survives one hit; at 50 two clones that die on the first hit ============
+** end of combatManager::MirrorImage; ESI = the new clone, [EBP-4] = combat manager, [EBP+12] = spell level
+!?FU(PowerSpells_OnCloneCreated);
+!!UN:Cx1/(STRUCT_HOOK_CONTEXT_ESI)/4/?(cloneArmy:y);
+!!UN:Cx1/(STRUCT_HOOK_CONTEXT_EBP)/4/?(framePointer:y);
+!!UN:C6919200/4/?(combatManager:y);
+!!VR(stack:y):S(cloneArmy) -(combatManager) -21708 :1352;
+!!UN:C(cloneArmy)/244/4/?(side:y);
+!!VRi^PowerSpells_CloneShield_%(stack)^:S0;
+!!VR(heroAddress:y):S(side) *4 +(combatManager) +21452;
+!!UN:C(heroAddress)/4/?(heroPointer:y);
+!!FU&(heroPointer)=0:E;
+!!UN:C(heroPointer)/26/4/?(heroId:y);
+!!HE(heroId):Fd/d/?(power:y)/d;
+!!VRi^PowerSpells_CloneShield_%(stack)^&(power)>=25/(power)<50:S1;   at 50: two clones, no shield
+!!FU|(power)<50/i^PowerSpells_Cloning^<>0:E;
+
+** second clone: only if the side still has a free slot, the game crashes without one
+!!VR(freeSlots:y):S0;
+!!re (slot:y)/0/19;
+  !!VR(slotArmy:y):S(side) *21 +(slot) *1352 +(combatManager) +21708;
+  !!UN:C(slotArmy)/52/4/?(monType:y);
+  !!UN:C(slotArmy)/76/4/?(monCount:y);
+  !!UN:C(slotArmy)/132/4/?(monFlags:y);
+  !!VR(deadSummon:y):S(monFlags);
+  !!VR(deadSummon):&6291456;
+  !!if|(monType)=-1;
+    !!VR(freeSlots):+1;
+  !!el&(monCount)=0/(deadSummon)=6291456;
+    !!VR(freeSlots):+1;
+  !!en;
+!!en;
+!!FU&(freeSlots)=0:E;
+!!UN:C(cloneArmy)/36/4/?(sourceIndex:y);
+!!VR(sourceArmy:y):S(side) *21 +(sourceIndex) *1352 +(combatManager) +21708;
+!!UN:C(sourceArmy)/56/4/?(sourceHex:y);
+!!UN:C(framePointer)/12/4/?(spellLevel:y);
+!!VRi^PowerSpells_Cloning^:S1;
+!!VR(savedV1:y):Sv1;
+!!SN:E5926784/2/(combatManager)/(sourceHex)/(spellLevel);       MirrorImage again
+!!VRv1:S(savedV1);
+!!VRi^PowerSpells_Cloning^:S0;
+
+** army::Damage, right after the clone rule; ESI = stack, EDI = creatures killed
+!?FU(PowerSpells_CloneDamage);
+!!UN:Cx1/(STRUCT_HOOK_CONTEXT_ESI)/4/?(army:y);
+!!UN:C(army)/132/4/?(monFlags:y);
+!!VR(isClone:y):S(monFlags);
+!!VR(isClone):&8388608;
+!!FU&(isClone)=0:E;
+!!UN:C6919200/4/?(combatManager:y);
+!!VR(offset:y):S(army) -(combatManager) -21708;
+!!VR(remainder:y):S(offset) %1352;
+!!VR(stack:y):S(offset) :1352;
+!!FU|(remainder)<>0/(stack)<0/(stack)>41:E;
+!!FU&i^PowerSpells_CloneShield_%(stack)^=0:E;
+!!VRi^PowerSpells_CloneShield_%(stack)^:S0;                  the shield takes this hit
+!!UN:C(army)/88/4/0;
+!!UN:Cx1/(STRUCT_HOOK_CONTEXT_EDI)/4/0;
+
+** ===================== FIRE / EARTH ELEMENTALS as in HotA: power x 2 / 2 / 2.5 / 3 =====================
+** x1 = power, x2 = spell level; returns x3 = creatures
+!?FU(PowerSpells_GetSummonCount);
+!!VR(tenths:y):S20;
+!!VR(tenths)&x2=2:S25;
+!!VR(tenths)&x2=3:S30;
+!!VRx3:Sx1 *(tenths) :10;
+
+!?FU(PowerSpells_OnSummon);
+!!UN:Cx1/(STRUCT_HOOK_CONTEXT_EBP)/4/?(framePointer:y);
+!!UN:C(framePointer)/8/4/?(spell:y) C(framePointer)/16/4/?(power:y) C(framePointer)/20/4/?(spellLevel:y);
+!!FU&(spell)<>(SPELL_FIRE_ELEMENTAL)/(spell)<>(SPELL_EARTH_ELEMENTAL):E;
+!!FU(PowerSpells_GetSummonCount):P(power)/(spellLevel)/?(creatures:y);
+!!VR(powerAddress:y):S(framePointer) +16;
+!!UN:C(powerAddress)/4/(creatures);                    the game multiplies this by the effect in ESI
+!!UN:Cx1/(STRUCT_HOOK_CONTEXT_ESI)/4/1;
+
+** ===================== VALUES (single source for effects and texts) =====================
+** x1 = spell, x2 = hero power; returns x3 = basic, x4 = advanced, x5 = expert
+** basic = -1 means the spell's value is not changed
+!?FU(PowerSpells_GetValues);
+!!VR(spell:y):Sx1;
+!!VR(power:y):Sx2 F0/50;
+!!VR(basic:y):S-1;
+!!VR(advanced:y):S0;
+!!VR(expert:y):S0;
+
+!!if&(spell)=(SPELL_SHIELD);                          % melee damage blocked: 13..20 / 25..40
+  !!VR(basic):S(power) *7 :50 +13;
+  !!VR(advanced):S(power) :2 +25;
+  !!VR(advanced)&(power)>=10:S(power) -10 :4 +30;
+  !!VR(expert):S(advanced);
+!!el&(spell)=(SPELL_AIR_SHIELD);                      % ranged damage blocked: 20..35 / 40..65
+  !!VR(basic):S(power) *3 :10 +20;
+  !!VR(advanced):S(power) :2 +40;
+  !!VR(expert):S(advanced);
+!!el|(spell)=(SPELL_PROTECTION_FROM_AIR)/(spell)=(SPELL_PROTECTION_FROM_FIRE)/(spell)=(SPELL_PROTECTION_FROM_WATER)/(spell)=(SPELL_PROTECTION_FROM_EARTH);
+  !!VR(basic):S(power) :2 +25;                        % spell damage blocked: 25..50 / 50..75
+  !!VR(advanced):S(power) :2 +50;
+  !!VR(expert):S(advanced);
+!!el&(spell)=(SPELL_FIRE_SHIELD);                     % damage returned: 20..30 / 25..40 / 30..50
+  !!VR(basic):S(power) :5 +20;
+  !!VR(advanced):S(power) *3 :10 +25;
+  !!VR(expert):S(power) *2 :5 +30;
+!!el&(spell)=(SPELL_MAGIC_MIRROR);                    % chance: 25..40 / 40..65
+  !!VR(basic):S(power) *3 :10 +25;
+  !!VR(advanced):S(power) :2 +40;
+  !!VR(expert):S(advanced);
+!!el|(spell)=(SPELL_BLESS)/(spell)=(SPELL_CURSE);     flat damage: 0..1 / 0..3
+  !!VR(basic):S0;
+  !!VR(basic)&(power)>=40:S1;
+  !!VR(advanced):S0;
+  !!VR(advanced)&(power)>=10:S1;
+  !!VR(advanced)&(power)>=30:S2;
+  !!VR(advanced)&(power)>=50:S3;
+  !!VR(expert):S(advanced);
+!!el|(spell)=(SPELL_BLOODLUST)/(spell)=(SPELL_PRECISION)/(spell)=(SPELL_WEAKNESS)/(spell)=(SPELL_STONE_SKIN);
+  !!VR(basic):S2;                                     2..5 / 5..10
+  !!VR(basic)&(power)>=10:S3;
+  !!VR(basic)&(power)>=25:S4;
+  !!VR(basic)&(power)>=40:S5;
+  !!VR(advanced):S(power) :10 +5;
+  !!VR(expert):S(advanced);
+!!el&(spell)=(SPELL_DISRUPTING_RAY);                  2..5 / 3..6 / 4..7
+  !!VR(basic):S2;
+  !!VR(basic)&(power)>=15:S3;
+  !!VR(basic)&(power)>=30:S4;
+  !!VR(basic)&(power)>=45:S5;
+  !!VR(advanced):S(basic) +1;
+  !!VR(expert):S(basic) +2;
+!!el&(spell)=(SPELL_PRAYER);                          2..4 / 3..6
+  !!VR(basic):S(power) :25 +2;
+  !!VR(advanced):S(power) *3 :50 +3;
+  !!VR(expert):S(advanced);
+!!el|(spell)=(SPELL_MIRTH)/(spell)=(SPELL_SORROW)/(spell)=(SPELL_FORTUNE)/(spell)=(SPELL_MISFORTUNE);
+  !!VR(basic):S1;                                     1..3 / 2..4
+  !!VR(basic)&(power)>=20:S2;
+  !!VR(basic)&(power)>=40:S3;
+  !!VR(advanced):S(basic) +1;
+  !!VR(expert):S(advanced);
+!!el&(spell)=(SPELL_HASTE);                           2..5 / 4..9
+  !!VR(basic):S2;
+  !!VR(basic)&(power)>=10:S3;
+  !!VR(basic)&(power)>=30:S4;
+  !!VR(basic)&(power)>=50:S5;
+  !!VR(advanced):S(power) :10 +4;
+  !!VR(expert):S(advanced);
+!!el&(spell)=(SPELL_SLOW);                            % speed lost: 20..35 / 40..65
+  !!VR(basic):S(power) *3 :10 +20;
+  !!VR(advanced):S(power) :2 +40;
+  !!VR(expert):S(advanced);
+!!el&(spell)=(SPELL_COUNTERSTRIKE);                   retaliations 1..2 / 2..4
+  !!VR(basic):S1;
+  !!VR(basic)&(power)>=30:S2;
+  !!VR(advanced):S2;
+  !!VR(advanced)&(power)>=20:S3;
+  !!VR(advanced)&(power)>=40:S4;
+  !!VR(expert):S(advanced);
+!!el&(spell)=(SPELL_SLAYER);                          % damage: 9..14 / 18..28
+  !!VR(basic):S(power) :10 +9;
+  !!VR(advanced):S(power) :5 +18;
+  !!VR(expert):S(advanced);
+!!el&(spell)=(SPELL_FRENZY);                          0..30 power: 90..120 / 135..180 / 180..240
+  !!VR(frenzyPower:y):S(power) F0/30;
+  !!VR(basic):S(frenzyPower) +90;
+  !!VR(advanced):S(frenzyPower) *3 :2 +135;
+  !!VR(expert):S(frenzyPower) *2 +180;
+!!en;
+
+!!VRx3:S(basic);
+!!VRx4:S(advanced);
+!!VRx5:S(expert);
+
+** Bless / Curse: % for each extra effect. x1 = power, x2 = spell level; returns x3
+!?FU(PowerSpells_GetExtraPercent);
+!!VR(percent:y):S0;
+!!VR(percent)&x1>=20:S5;
+!!VR(percent)&x1>=40/x2>=2:S10;
+!!VRx3:S(percent);
+
+** ===================== CASTING =====================
+!?FU(PowerSpells_OnCastSpell);
+!!UN:Cx1/(STRUCT_HOOK_CONTEXT_EBP)/4/?(framePointer:y);
+!!UN:C(framePointer)/8/4/?(spell:y) C(framePointer)/16/4/?(spellLevel:y) C(framePointer)/20/4/?(heroPointer:y);
+!!UN:Cx1/(STRUCT_HOOK_CONTEXT_ESI)/4/?(targetArmy:y);
+!!UN:C6919200/4/?(combatManager:y);
+!!VR(targetStack:y):S(targetArmy) -(combatManager) -21708 :1352;
+
+!!if&(spell)=(SPELL_BLESS);
+  !!VRi^PowerSpells_BlessPercent_%(targetStack)^:S0;
+!!el&(spell)=(SPELL_CURSE);
+  !!VRi^PowerSpells_CursePercent_%(targetStack)^:S0;
+!!el&(spell)=(SPELL_BERSERK);
+  !!VRi^PowerSpells_BerserkReduction_%(targetStack)^:S0;
+!!el&(spell)=(SPELL_COUNTERSTRIKE);
+  !!VRi^PowerSpells_CounterPercent_%(targetStack)^:S0;
+!!el&(spell)=(SPELL_FORGETFULNESS);
+  !!VRi^PowerSpells_ForgetPower_%(targetStack)^:S0;
+!!en;
+
+!!if&(heroPointer)=0;                                 cast by a creature: default values
+  !!FU(PowerSpells_RestoreSpells):P;
+  !!FU:E;
+!!en;
+
+!!UN:C(heroPointer)/26/4/?(heroId:y);
+!!HE(heroId):Fd/d/?(power:y)/d;
+!!VR(power):F0/50;
+
+!!if&(spell)=(SPELL_BLESS);
+  !!FU(PowerSpells_GetExtraPercent):P(power)/(spellLevel)/?(percent:y);
+  !!VRi^PowerSpells_BlessPercent_%(targetStack)^:S(percent);
+!!el&(spell)=(SPELL_CURSE);
+  !!FU(PowerSpells_GetExtraPercent):P(power)/(spellLevel)/?(percent);
+  !!VRi^PowerSpells_CursePercent_%(targetStack)^:S(percent);
+!!el&(spell)=(SPELL_COUNTERSTRIKE);
+  !!FU(PowerSpells_GetCounterPercent):P(power)/(spellLevel)/?(percent);
+  !!VRi^PowerSpells_CounterPercent_%(targetStack)^:S(percent);
+!!el&(spell)=(SPELL_FORGETFULNESS);
+  !!VRi^PowerSpells_ForgetPower_%(targetStack)^:S(power);
+!!el&(spell)=(SPELL_BERSERK);
+  !!VR(reduction:y):S50 -(power);
+  !!VRi^PowerSpells_BerserkReduction_%(targetStack)^:S(reduction);
+!!el&(spell)=(SPELL_FRENZY);
+  !!BM(targetStack):F?(monsterFlags:y);
+  !!VR(hasNoRetaliation:y):S(monsterFlags);
+  !!VR(hasNoRetaliation):&(MON_FLAG_NO_RETALIATION);
+  !!if&(power)>=50/(hasNoRetaliation)=0;
+    !!BM(targetStack):Fd|(MON_FLAG_NO_RETALIATION);
+    !!VRi^PowerSpells_AddedNoRetaliation_%(targetStack)^:S1;
+  !!en;
+!!en;
+
+!!FU(PowerSpells_GetValues):P(spell)/(power)/?(basic:y)/?(advanced:y)/?(expert:y);
+!!FU&(basic)<0:E;
+!!FU&(spell)=(SPELL_SLAYER):E;                        applied at damage time
+
+** luck and morale specialists: +2 at basic, +1 at advanced / expert
+!!if&(spell)>=(SPELL_MIRTH)/(spell)<=(SPELL_MISFORTUNE);
+  !!HE(heroId):X?(specialtyType:y)/?(specialtySpell:y);
+  !!if&(specialtyType)=3/(specialtySpell)=(spell);
+    !!VR(basic):+2;
+    !!VR(advanced):+1;
+    !!VR(expert):+1;
+    !!if&(spell)=(SPELL_FORTUNE);                     the game forces +3 for Fortune specialists: set that 3
+      !!VR(total:y):S(basic);
+      !!VR(total)&(spellLevel)=2:S(advanced);
+      !!VR(total)&(spellLevel)=3:S(expert);
+      !!UN:C5137102/4/(total);                        004E62CE
+    !!en;
+  !!en;
+!!en;
+
+** these spells store the part that REMAINS, so convert
+!!if|(spell)=(SPELL_SHIELD)/(spell)=(SPELL_AIR_SHIELD)/(spell)=(SPELL_SLOW)/(spell)=(SPELL_PROTECTION_FROM_AIR)/(spell)=(SPELL_PROTECTION_FROM_FIRE)/(spell)=(SPELL_PROTECTION_FROM_WATER)/(spell)=(SPELL_PROTECTION_FROM_EARTH);
+  !!VR(basic):*-1 +100;
+  !!VR(advanced):*-1 +100;
+  !!VR(expert):*-1 +100;
+!!en;
+!!SS(spell):E0/(basic) E1/(basic) E2/(advanced) E3/(expert);
+
+** Disrupting Ray lowers defense BEFORE the hook above runs, so it needs its own hook
+!?FU(PowerSpells_OnDisruptingRay);
+!!UN:Cx1/(STRUCT_HOOK_CONTEXT_EBP)/4/?(framePointer:y);
+!!VR(heroAddress:y):S(framePointer) -20;
+!!UN:C(heroAddress)/4/?(heroPointer:y);
+!!if&(heroPointer)=0;
+  !!SS(SPELL_DISRUPTING_RAY):E0/3 E1/3 E2/4 E3/5;
+  !!FU:E;
+!!en;
+!!UN:C(heroPointer)/26/4/?(heroId:y);
+!!HE(heroId):Fd/d/?(power:y)/d;
+!!FU(PowerSpells_GetValues):P(SPELL_DISRUPTING_RAY)/(power)/?(basic:y)/?(advanced:y)/?(expert:y);
+!!SS(SPELL_DISRUPTING_RAY):E0/(basic) E1/(basic) E2/(advanced) E3/(expert);
+
+** ===================== SPELLBOOK TEXTS =====================
+** Damage, healing etc: the text shows the formula, the game adds the line with the number.
+!?FU(PowerSpells_DescribeSpell);
+!!VRi^PowerSpells_SkipDamageLine^:S0;
+!!UN:Cx1/(STRUCT_HOOK_CONTEXT_EBP)/4/?(framePointer:y);
+!!UN:C(framePointer)/12/4/?(spell:y) C(framePointer)/16/4/?(heroPointer:y);
+** only spells changed by this mod, growing with Spell Power, or Teleport; the others keep their own texts
+** (other mods reuse their slots: Blizzard = Remove Obstacle, Reinforcements = Disguise)
+!!VR(isAffected:y):S0;
+!!VR(isAffected)|(spell)=(SPELL_DIMENSION_DOOR)/(spell)=(SPELL_QUICKSAND)/(spell)=(SPELL_LAND_MINE)/(spell)=(SPELL_FIRE_WALL)/(spell)=(SPELL_EARTHQUAKE)/(spell)=(SPELL_HYPNOTIZE)/(spell)=(SPELL_TELEPORT):S1;
+!!VR(isAffected)&(spell)>=(SPELL_MAGIC_ARROW)/(spell)<=(SPELL_BERSERK):S1;
+!!VR(isAffected)&(spell)>=(SPELL_FIRE_ELEMENTAL)/(spell)<=(SPELL_AIR_ELEMENTAL):S1;
+!!VR(isAffected)|(spell)=(SPELL_BLIND)/(spell)=(SPELL_CLONE):S1;
+!!VR(isAffected)&(spell)=(SPELL_FORGETFULNESS):S1;
+!!VR(isAffected)&(spell)=(SPELL_FORCE_FIELD):S1;
+!!FU&(isAffected)=0:E;
+!!VR(realPower:y):S0;
+!!if&(heroPointer)<>0;
+  !!UN:C(heroPointer)/26/4/?(heroId:y);
+  !!HE(heroId):Fd/d/?(realPower)/d;
+  !!VR(realPower):F1/99;                              the game limits spell power like this
+!!en;
+!!VR(power:y):S(realPower) F0/50;                     scaled effects stop growing at 50
+!!FU(PowerSpells_GetValues):P(spell)/(power)/?(basic:y)/?(advanced:y)/?(expert:y);
+
+** luck and morale specialists
+!!if&(spell)>=(SPELL_MIRTH)/(spell)<=(SPELL_MISFORTUNE)/(heroPointer)<>0;
+  !!HE(heroId):X?(specialtyType:y)/?(specialtySpell:y);
+  !!if&(specialtyType)=3/(specialtySpell)=(spell);
+    !!VR(basic):+2;
+    !!VR(advanced):+1;
+    !!VR(expert):+1;
+  !!en;
+!!en;
+
+!!VR(savedV1:y):Sv1;
+!!SN:L^kernel32.dll^/?(kernelLibrary:y);
+!!SN:A(kernelLibrary)/^lstrcpynA^/?(copyTextFunction:y);
+!!UN:C6848424/4/?(spellTable:y);
+!!VR(traitsAddress:y):S(spell) *136 +(spellTable);
+!!VR(multiplierAddress:y):S(traitsAddress) +48;
+!!UN:C(multiplierAddress)/4/?(multiplier:y);
+
+** spells whose text shows effect and multiplier
+!!VR(needsFormula:y):S0;
+!!VR(needsFormula)&(spell)>=(SPELL_MAGIC_ARROW)/(spell)<=(SPELL_ARMAGEDDON):S1;
+!!VR(needsFormula)|(spell)=(SPELL_LAND_MINE)/(spell)=(SPELL_FIRE_WALL)/(spell)=(SPELL_CURE)/(spell)=(SPELL_RESURRECTION)/(spell)=(SPELL_ANIMATE_DEAD)/(spell)=(SPELL_TITANS_LIGHTNING_BOLT)/(spell)=(SPELL_HYPNOTIZE):S1;
+
+!!re (level:y)/0/3;
+  !!VR(levelName:z):S^none^;
+  !!VR(value:y):S(basic);
+  !!VR(levelName)&(level)=1:S^basic^;
+  !!if&(level)=2;
+    !!VR(levelName):S^advanced^;
+    !!VR(value):S(advanced);
+  !!el&(level)=3;
+    !!VR(levelName):S^expert^;
+    !!VR(value):S(expert);
+  !!en;
+  !!VR(firstExtra:z):S^^;
+  !!VR(secondExtra:z):S^^;
+  !!VR(damage:y):S0;                                  second number: multiplier, wall damage
+  !!VR(count:y):S0;                                   mines
+  !!VR(effectAddress:y):S(level) *4 +(traitsAddress) +52;
+  !!UN:C(effectAddress)/4/?(effect:y);
+  !!if&(needsFormula)=1;                              (Spell Power x damage + value)
+    !!VR(value):S(effect);
+    !!VR(damage):S(multiplier);
+  !!en;
+
+  !!if|(spell)=(SPELL_BLESS)/(spell)=(SPELL_CURSE);
+    !!FU(PowerSpells_GetExtraPercent):P(power)/(level)/?(percent:y);
+    !!if&(percent)>0/(spell)=(SPELL_BLESS);
+      !!SN:T^power_spells.extra.bless^/?(firstExtra)/^percent^/(percent);
+    !!el&(percent)>0;
+      !!SN:T^power_spells.extra.curse^/?(firstExtra)/^percent^/(percent);
+    !!en;
+    !!if&(value)>0/(spell)=(SPELL_BLESS);
+      !!SN:T^power_spells.extra.bless_flat^/?(secondExtra)/^value^/(value);
+    !!el&(value)>0;
+      !!SN:T^power_spells.extra.curse_flat^/?(secondExtra)/^value^/(value);
+    !!en;
+  !!el|(spell)=(SPELL_SUMMON_BOAT)/(spell)=(SPELL_SCUTTLE_BOAT);                           boat spells: chance
+    !!VR(value):S(effect);
+  !!el&(spell)=(SPELL_QUICKSAND);                                    number of quicksands
+    !!FU(PowerSpells_GetMineCount):P(power)/(level)/?(count);
+  !!el&(spell)=(SPELL_LAND_MINE);                                    number of mines
+    !!FU(PowerSpells_GetMineCount):P(power)/(level)/?(count);
+  !!el&(spell)=(SPELL_SACRIFICE);
+    !!VR(value):S(effect);
+  !!el&(spell)=(SPELL_DIMENSION_DOOR);
+    !!VR(value):S(effect);
+  !!el&(spell)=(SPELL_EARTHQUAKE);
+    !!FU(PowerSpells_GetEarthquake):P(power)/(level)/?(value)/?(damage);
+  !!el|(spell)=(SPELL_FIRE_ELEMENTAL)/(spell)=(SPELL_EARTH_ELEMENTAL);
+    !!FU(PowerSpells_GetSummonCount):P(realPower)/(level)/?(value);
+  !!el|(spell)=(SPELL_WATER_ELEMENTAL)/(spell)=(SPELL_AIR_ELEMENTAL);                         water and air elementals
+    !!VR(damage):S(effect);
+    !!VR(value):S(effect) *(realPower);
+  !!el&(spell)=(SPELL_BERSERK);
+    !!VR(value):S50 -(power);
+  !!el&(spell)=(SPELL_ANTI_MAGIC)/(power)>=40;
+    !!SN:T^power_spells.extra.anti_magic^/?(firstExtra);
+  !!el&(spell)=(SPELL_DISPEL);
+    !!VR(debuffLimit:y):S30;
+    !!VR(debuffLimit)&(level)=3:S20;
+    !!if&(level)>=2/(power)>=(debuffLimit);
+      !!SN:T^power_spells.extra.dispel_debuffs^/?(firstExtra);
+    !!en;
+    !!if&(power)>=40;
+      !!SN:T^power_spells.extra.dispel_buffs^/?(secondExtra);
+    !!en;
+  !!el|(spell)=(SPELL_HYPNOTIZE)/(spell)=(SPELL_BLIND);                         Hypnotize, Blind: number of turns
+    !!FU(PowerSpells_GetBlindTurns):P(power)/(level)/?(count);
+  !!el&(spell)=(SPELL_CLONE);                                    Clone
+    !!if&(power)>=25/(power)<50;
+      !!SN:T^power_spells.extra.clone_shield^/?(firstExtra);
+    !!en;
+    !!if&(power)>=50;
+      !!SN:T^power_spells.extra.clone_twin^/?(secondExtra);
+    !!en;
+  !!el&(spell)=(SPELL_COUNTERSTRIKE);
+    !!FU(PowerSpells_GetCounterPercent):P(power)/(level)/?(percent);
+    !!if&(percent)>0;
+      !!SN:T^power_spells.extra.counter^/?(firstExtra)/^percent^/(percent);
+    !!en;
+  !!el&(spell)=(SPELL_TELEPORT);                                    Teleport: defense bonus
+    !!VR(percent):S(power) :10;
+    !!if&(percent)>0;
+      !!SN:T^power_spells.extra.teleport_defense^/?(firstExtra)/^percent^/(percent);
+    !!en;
+  !!el&(spell)=(SPELL_FORCE_FIELD);                                    Force Field: more Health next to it
+    !!VR(percent):S(power) :2;
+    !!if&(percent)>0;
+      !!SN:T^power_spells.extra.field_health^/?(firstExtra)/^percent^/(percent);
+    !!en;
+  !!el&(spell)=(SPELL_FORGETFULNESS);                                    Forgetfulness
+    !!if&(power)>=15;
+      !!SN:T^power_spells.extra.forget_defense^/?(firstExtra);
+    !!en;
+    !!if&(power)>=30;
+      !!SN:T^power_spells.extra.forget_attack^/?(firstExtra);
+    !!en;
+    !!if&(power)>=45;
+      !!SN:T^power_spells.extra.forget_retaliation^/?(secondExtra);
+    !!en;
+  !!el&(spell)=(SPELL_FRENZY);
+    !!if&(power)>=40;
+      !!SN:T^power_spells.extra.frenzy_return^/?(firstExtra);
+    !!en;
+    !!if&(power)>=50;
+      !!SN:T^power_spells.extra.frenzy_retaliation^/?(secondExtra);
+    !!en;
+  !!en;
+
+  !!if&(spell)>=(SPELL_FIRE_ELEMENTAL)/(spell)<=(SPELL_AIR_ELEMENTAL)/(heroPointer)<>0;
+    !!SN:T^power_spells.extra.summoned^/?(firstExtra)/^value^/(value);
+  !!en;
+
+  !!SN:T^power_spells.%(spell).%(levelName)^/?(description:z)/^value^/(value)/^damage^/(damage)/^count^/(count)/^first^/(firstExtra)/^second^/(secondExtra);
+  !!VR(textAddress:y):S(spell) *4 +(level) *512 +i^PowerSpells_TextBuffer^;
+  !!SN:E(copyTextFunction)/1/(textAddress)/(description)/512;
+  !!VR(pointerAddress:y):S(level) *4 +(traitsAddress) +120;
+  !!UN:C(pointerAddress)/4/(textAddress);
+!!en;
+!!VRv1:S(savedV1);
+!!VRi^PowerSpells_SkipDamageLine^&(spell)>=(SPELL_FIRE_ELEMENTAL)/(spell)<=(SPELL_AIR_ELEMENTAL):S1;
+
+** summons: our text already has the right number, hide the line the game adds (hero argument = 0)
+!?FU(PowerSpells_SkipDamageLine);
+!!FU&i^PowerSpells_SkipDamageLine^=0:E;
+!!VRi^PowerSpells_SkipDamageLine^:S0;
+!!UN:Cx1/(STRUCT_HOOK_CONTEXT_EBP)/4/?(framePointer:y);
+!!UN:C(framePointer)/16/4/0;
+
+** ===================== SLOW: advanced / expert add +1 after reducing, as in HotA =====================
+** end of army::GetSpeed; ECX = stack, EAX = speed after Slow
+!?FU(PowerSpells_SlowSpeed);
+!!UN:Cx1/(STRUCT_HOOK_CONTEXT_ECX)/4/?(stackPointer:y);
+!!UN:C(stackPointer)/624/4/?(slowDuration:y);
+!!FU&(slowDuration)=0:E;
+!!UN:C(stackPointer)/1224/4/?(speedFactor:y);        float: part of the speed that remains
+** basic keeps 65..80% of the speed, advanced/expert 35..60%; 1058977874 = float 0.62
+!!FU&(speedFactor)>1058977874:E;
+!!UN:Cx1/(STRUCT_HOOK_CONTEXT_EAX)/4/d1;
+
+** ===================== ANTI-MAGIC: own friendly spells pass at 40+ power =====================
+!?FU(PowerSpells_AntiMagicCheck);
+!!FU&i^PowerSpells_AntiMagicAddress^<>0:E;
+!!UN:Cx1/(STRUCT_HOOK_CONTEXT_EBP)/4/?(framePointer:y);
+!!UN:C(framePointer)/8/4/?(spell:y) C(framePointer)/12/4/?(castingSide:y);
+!!UN:Cx1/(STRUCT_HOOK_CONTEXT_EDI)/4/?(targetArmy:y);       army (EBP+16 is overwritten by the game)
+!!VR(sideAddress:y):S(targetArmy) +244;
+!!UN:C(sideAddress)/4/?(targetSide:y);
+!!FU&(castingSide)<>(targetSide):E;
+!!UN:C6848424/4/?(spellTable:y);
+!!VR(traitsAddress:y):S(spell) *136 +(spellTable);
+!!UN:C(traitsAddress)/4/?(spellKind:y);              >0 friendly, <0 hostile
+!!FU&(spellKind)<=0:E;
+!!BA:H(castingSide)/?(heroId:y);
+!!FU&(heroId)<0:E;
+!!HE(heroId):Fd/d/?(power:y)/d;
+!!FU&(power)<40:E;
+!!VR(levelAddress:y):S(targetArmy) +1120;             blocked spell level of Anti-Magic
+!!UN:C(levelAddress)/4/?(blockedLevel:y);
+!!VRi^PowerSpells_AntiMagicLevel^:S(blockedLevel);
+!!VRi^PowerSpells_AntiMagicAddress^:S(levelAddress);
+!!UN:C(levelAddress)/4/0;
+
+!?FU(PowerSpells_AntiMagicRestore);
+!!FU&i^PowerSpells_AntiMagicAddress^=0:E;
+!!VR(levelAddress:y):Si^PowerSpells_AntiMagicAddress^;
+!!VR(blockedLevel:y):Si^PowerSpells_AntiMagicLevel^;
+!!UN:C(levelAddress)/4/(blockedLevel);
+!!VRi^PowerSpells_AntiMagicAddress^:S0;
+
+** ===================== BATTLE START / END =====================
+!?FU(OnBeforeBattleUniversal);
+!!FU(PowerSpells_RestoreSpells):P;
+!!VRi^PowerSpells_DispelActive^:S0;
+!!re (stack:y)/0/41;
+  !!VRi^PowerSpells_BlessPercent_%(stack)^:S0;
+  !!VRi^PowerSpells_CursePercent_%(stack)^:S0;
+  !!VRi^PowerSpells_BerserkReduction_%(stack)^:S0;
+  !!VRi^PowerSpells_CounterPercent_%(stack)^:S0;
+  !!VRi^PowerSpells_TeleportDefense_%(stack)^:S0;
+  !!VRi^PowerSpells_ForgetPower_%(stack)^:S0;
+  !!VRi^PowerSpells_ForgetDefense_%(stack)^:S0;
+  !!VRi^PowerSpells_ForgetAttack_%(stack)^:S0;
+  !!VRi^PowerSpells_ForgetRetaliations_%(stack)^:S0;
+  !!VRi^PowerSpells_FieldHealth_%(stack)^:S0;
+  !!VRi^PowerSpells_AddedNoRetaliation_%(stack)^:S0;
+!!en;
+
+!?FU(OnAfterBattleUniversal);
+!!FU(PowerSpells_RestoreSpells):P;
+
+!?FU(PowerSpells_RestoreSpells);
+!!SS(SPELL_SHIELD):E0/85 E1/85 E2/70 E3/70;
+!!SS(SPELL_AIR_SHIELD):E0/75 E1/75 E2/50 E3/50;
+!!SS(SPELL_FIRE_SHIELD):E0/20 E1/20 E2/25 E3/30;
+!!SS(SPELL_PROTECTION_FROM_AIR):E0/70 E1/70 E2/50 E3/50;
+!!SS(SPELL_PROTECTION_FROM_FIRE):E0/70 E1/70 E2/50 E3/50;
+!!SS(SPELL_PROTECTION_FROM_WATER):E0/70 E1/70 E2/50 E3/50;
+!!SS(SPELL_PROTECTION_FROM_EARTH):E0/70 E1/70 E2/50 E3/50;
+!!SS(SPELL_MAGIC_MIRROR):E0/30 E1/30 E2/50 E3/50;
+!!SS(SPELL_BLESS):E0/0 E1/0 E2/1 E3/1;
+!!SS(SPELL_CURSE):E0/0 E1/0 E2/1 E3/1;
+!!SS(SPELL_BLOODLUST):E0/3 E1/3 E2/6 E3/6;
+!!SS(SPELL_PRECISION):E0/3 E1/3 E2/6 E3/6;
+!!SS(SPELL_WEAKNESS):E0/3 E1/3 E2/6 E3/6;
+!!SS(SPELL_STONE_SKIN):E0/3 E1/3 E2/6 E3/6;
+!!SS(SPELL_DISRUPTING_RAY):E0/3 E1/3 E2/4 E3/5;
+!!SS(SPELL_PRAYER):E0/2 E1/2 E2/4 E3/4;
+!!SS(SPELL_MIRTH):E0/1 E1/1 E2/2 E3/2;
+!!SS(SPELL_SORROW):E0/1 E1/1 E2/2 E3/2;
+!!SS(SPELL_FORTUNE):E0/1 E1/1 E2/2 E3/2;
+!!SS(SPELL_MISFORTUNE):E0/1 E1/1 E2/2 E3/2;
+!!SS(SPELL_HASTE):E0/3 E1/3 E2/5 E3/5;
+!!SS(SPELL_SLOW):E0/75 E1/75 E2/50 E3/50;
+!!SS(SPELL_COUNTERSTRIKE):E0/1 E1/1 E2/2 E3/2;
+!!SS(SPELL_FRENZY):E0/100 E1/100 E2/150 E3/200;
+
+!?FU(OnAfterErmInited);
+!!UN:C7725152/(UNC_INT8)/?(patchValue:y);
+!!VRi^PowerSpells_ReturnPatch^&(patchValue)=(MON_HARPY_HAG):S(patchValue);
+
+** ===================== FRENZY: strike and return at 40+ power =====================
+** WoG compares the attacker's type with 73 (Harpy Hag) at this address
+!?FU(OnBeforeBattleAction)&i^PowerSpells_ReturnPatch^;
+!!UN:C7725152/(UNC_INT8)/i^PowerSpells_ReturnPatch^;
+!!BMi^battle_current_stack^:G(SPELL_FRENZY)/?(duration:y)/?(effectPower:y) T?(monsterType:y);
+!!FU&(duration)<=0:E;
+!!BG:Q?(side:y);
+!!BA:H(side)/?(heroId:y);
+!!FU&(heroId)<0:E;
+!!HE(heroId):Fd/d/?(power:y)/d;
+!!UN&(power)>=40:C7725152/(UNC_INT8)/(monsterType);
+
+!?FU(OnBeforeBattleUniversal)&i^PowerSpells_ReturnPatch^;
+!!UN:C7725152/(UNC_INT8)/i^PowerSpells_ReturnPatch^;
+!?FU(OnSetupBattlefield)&i^PowerSpells_ReturnPatch^;
+!!UN:C7725152/(UNC_INT8)/i^PowerSpells_ReturnPatch^;
+!?FU(OnAfterBattleUniversal)&i^PowerSpells_ReturnPatch^;
+!!UN:C7725152/(UNC_INT8)/i^PowerSpells_ReturnPatch^;
+!?FU(OnGameLeave)&i^PowerSpells_ReturnPatch^;
+!!UN:C7725152/(UNC_INT8)/i^PowerSpells_ReturnPatch^;
+
+** remove "no enemy retaliation" when Frenzy ends
+!?FU(OnBeforeBattleAction);
+!!VR(stack:y):Si^battle_current_stack^;
+!!FU&i^PowerSpells_AddedNoRetaliation_%(stack)^<>1:E;
+!!BM(stack):G(SPELL_FRENZY)/?(duration:y)/?(effectPower:y);
+!!if&(duration)<1;
+  !!BM(stack):Fd~(MON_FLAG_NO_RETALIATION);
+  !!VRi^PowerSpells_AddedNoRetaliation_%(stack)^:S0;
+!!en;
+
+** ===================== DISPEL (hero) =====================
+** enemy debuffs stay: advanced 30+, expert 20+ power. Own buffs stay: 40+.
+** The duration is made negative during Dispel: the game skips it but still counts it for the colour.
+!?BG0;
+!!BG:A?(action:y);
+!!FU&(action)<>1:E;
+!!BG:S?(spell:y) H?(heroId:y);
+!!FU&(spell)<>(SPELL_DISPEL):E;
+!!FU&(heroId)<0:E;
+!!HE(heroId):Fd/d/?(power:y)/d;
+!!HE(heroId):S16/?(waterMagic:y);
+!!VR(debuffLimit:y):S30;
+!!VR(debuffLimit)&(waterMagic)=3:S20;
+!!FU&(power)<(debuffLimit):E;
+!!BA:H0/?(attackerHeroId:y);
+!!VR(ownSide:y):S1;
+!!VR(ownSide)&(heroId)=(attackerHeroId):S0;
+!!UN:C6919200/4/?(combatManager:y);
+!!UN:C6848424/4/?(spellTable:y);
+!!VRi^PowerSpells_DispelActive^:S1;
+!!re (stack:y)/0/41;
+  !!VR(side:y):S(stack) :21;
+  !!re (activeSpell:y)/0/80;
+    !!VRi^PowerSpells_Protected_%(stack)_%(activeSpell)^:S0;
+    !!VR(durationAddress:y):S(stack) *1352 +(combatManager) +21708 +408;
+    !!VR(spellOffset:y):S(activeSpell) *4;
+    !!VR(durationAddress):+(spellOffset);
+    !!UN:C(durationAddress)/4/?(duration:y);
+    !!if&(duration)>0;
+      !!VR(traitsAddress:y):S(activeSpell) *136 +(spellTable);
+      !!UN:C(traitsAddress)/4/?(spellKind:y);
+      !!VR(keep:y):S0;
+      !!VR(keep)&(side)<>(ownSide)/(spellKind)<0:S1;
+      !!VR(keep)&(side)=(ownSide)/(spellKind)>0/(power)>=40:S1;
+      !!if&(keep)=1;
+        !!VRi^PowerSpells_Protected_%(stack)_%(activeSpell)^:S(duration);
+        !!VR(negativeDuration:y):S0 -(duration);
+        !!UN:C(durationAddress)/4/(negativeDuration);
+      !!en;
+    !!en;
+  !!en;
+!!en;
+
+!?BG1;
+!!FU&i^PowerSpells_DispelActive^<>1:E;
+!!VRi^PowerSpells_DispelActive^:S0;
+!!UN:C6919200/4/?(combatManager:y);
+!!re (stack:y)/0/41;
+  !!re (activeSpell:y)/0/80;
+    !!if&i^PowerSpells_Protected_%(stack)_%(activeSpell)^>0;
+      !!VR(durationAddress:y):S(stack) *1352 +(combatManager) +21708 +408;
+      !!VR(spellOffset:y):S(activeSpell) *4;
+      !!VR(durationAddress):+(spellOffset);
+      !!VR(duration:y):Si^PowerSpells_Protected_%(stack)_%(activeSpell)^;
+      !!UN:C(durationAddress)/4/(duration);
+    !!en;
+  !!en;
+!!en;
+
+** ===================== DAMAGE: Bless, Curse, Berserk =====================
+** x1 = attacker stack, x4 = final damage
+!?FU(OnStackToStackDamage);
+!!FU&x1<0:E;
+!!VR(attacker:y):Sx1;
+!!VR(blessPercent:y):Si^PowerSpells_BlessPercent_%(attacker)^;
+!!VR(cursePercent:y):Si^PowerSpells_CursePercent_%(attacker)^;
+!!VR(berserkReduction:y):Si^PowerSpells_BerserkReduction_%(attacker)^;
+!!FU&(blessPercent)=0/(cursePercent)=0/(berserkReduction)=0:E;
+!!UN:C6919200/4/?(combatManager:y);
+!!UN:C6848424/4/?(spellTable:y);
+!!VR(durations:y):S(attacker) *1352 +(combatManager) +21708 +408;
+!!VR(address:y):S(durations) +164;                    41 * 4 (Bless)
+!!UN:C(address)/4/?(blessed:y);
+!!VR(address):S(durations) +168;                      42 * 4 (Curse)
+!!UN:C(address)/4/?(cursed:y);
+!!VR(address):S(durations) +236;                      59 * 4 (Berserk)
+!!UN:C(address)/4/?(berserk:y);
+!!VR(buffCount:y):S0;
+!!VR(debuffCount:y):S0;
+!!re (activeSpell:y)/0/80;
+  !!VR(address):S(activeSpell) *4 +(durations);
+  !!UN:C(address)/4/?(duration:y);
+  !!if&(duration)>0;
+    !!VR(traitsAddress:y):S(activeSpell) *136 +(spellTable);
+    !!UN:C(traitsAddress)/4/?(spellKind:y);
+    !!VR(buffCount)&(spellKind)>0/(activeSpell)<>41:+1;
+    !!VR(debuffCount)&(spellKind)<0/(activeSpell)<>42:+1;
+    !!VR(debuffCount)&(activeSpell)=64/(spellKind)>=0:+1; Blizzard slow (spell 64 on the stack)
+  !!en;
+!!en;
+!!VR(damagePercent:y):S100;
+!!VR(bonus:y):S(blessPercent) *(buffCount);
+!!VR(damagePercent)&(blessed)>0:+(bonus);
+!!VR(penalty:y):S(cursePercent) *(debuffCount);
+!!VR(damagePercent)&(cursed)>0:-(penalty);
+!!VR(damagePercent)&(berserk)>0:-(berserkReduction);
+!!VR(damagePercent)&(damagePercent)<10:S10;
+!!VRx4:*(damagePercent) :100;
+
+** ===================== COUNTERSTRIKE: stronger retaliation =====================
+** x1 = power, x2 = spell level; returns x3 = % more damage on retaliation
+!?FU(PowerSpells_GetCounterPercent);
+!!VR(percent:y):S0;
+!!if&x2<=1;
+  !!VR(percent)&x1>=15:S10;
+  !!VR(percent)&x1>=45:S20;
+!!el;
+  !!VR(percent)&x1>=10:S10;
+  !!VR(percent)&x1>=30:S20;
+  !!VR(percent)&x1>=50:S30;
+!!en;
+!!VRx3:S(percent);
+
+** x1 = attacker stack, x4 = final damage. An attacker that is not the active stack is retaliating.
+!?FU(OnStackToStackDamage);
+!!FU&x1<0:E;
+!!VR(attacker:y):Sx1;
+!!VR(percent:y):Si^PowerSpells_CounterPercent_%(attacker)^;
+!!FU&(percent)=0:E;
+!!UN:C6919200/4/?(combatManager:y);
+!!VR(sideAddress:y):S(combatManager) +78520;
+!!VR(indexAddress:y):S(combatManager) +78524;
+!!UN:C(sideAddress)/4/?(activeSide:y);
+!!UN:C(indexAddress)/4/?(activeIndex:y);
+!!VR(activeStack:y):S(activeSide) *21 +(activeIndex);
+!!FU&(activeStack)=(attacker):E;                      its own attack
+!!VR(durationAddress:y):S(attacker) *1352 +(combatManager) +21708 +408 +232;   58 * 4
+!!UN:C(durationAddress)/4/?(duration:y);
+!!FU&(duration)<=0:E;                                 expired or dispelled
+!!VR(multiplier:y):S(percent) +100;
+!!VRx4:*(multiplier) :100;
+
+** ===================== TELEPORT: a buff with +1 Defense per 10 power =====================
+** case 63 of combatManager::CastSpell; EDI = teleported stack, ESI = spell level.
+** The buff is a normal spell effect (shown on the creature, counted by Bless, removable by Dispel).
+** It lasts until the stack's turn in the next round.
+!?FU(PowerSpells_OnTeleport);
+!!UN:Cx1/(STRUCT_HOOK_CONTEXT_EDI)/4/?(targetArmy:y);
+!!UN:C6919200/4/?(combatManager:y);
+!!VR(stack:y):S(targetArmy) -(combatManager) -21708 :1352;
+!!FU|(stack)<0/(stack)>41:E;
+!!FU(PowerSpells_RemoveTeleportDefense):P(stack);      teleported again: do not add twice
+!!UN:Cx1/(STRUCT_HOOK_CONTEXT_EBP)/4/?(framePointer:y);
+!!VR(heroAddress:y):S(framePointer) -20;
+!!UN:C(heroAddress)/4/?(heroPointer:y);
+!!FU&(heroPointer)=0:E;
+!!UN:Cx1/(STRUCT_HOOK_CONTEXT_ESI)/4/?(spellLevel:y);
+!!VR(savedV1:y):Sv1;
+!!SN:E4474384/2/(targetArmy)/(SPELL_TELEPORT)/2/(spellLevel)/(heroPointer);      SetSpellInfluence: 2 rounds (00444610)
+!!VRv1:S(savedV1);
+!!UN:C(heroPointer)/26/4/?(heroId:y);
+!!HE(heroId):Fd/d/?(power:y)/d;
+!!VR(power):F0/50;
+!!VR(bonus:y):S(power) :10;
+!!FU&(bonus)<=0:E;
+!!VR(defenseAddress:y):S(targetArmy) +204;
+!!UN:C(defenseAddress)/4/?(defense:y);
+!!VR(defense):+(bonus);
+!!UN:C(defenseAddress)/4/(defense);
+!!VRi^PowerSpells_TeleportDefense_%(stack)^:S(bonus);
+
+** x1 = stack
+!?FU(PowerSpells_RemoveTeleportDefense);
+!!VR(stack:y):Sx1;
+!!VR(bonus:y):Si^PowerSpells_TeleportDefense_%(stack)^;
+!!FU&(bonus)<=0:E;
+!!UN:C6919200/4/?(combatManager:y);
+!!VR(defenseAddress:y):S(stack) *1352 +(combatManager) +21708 +204;
+!!UN:C(defenseAddress)/4/?(defense:y);
+!!VR(defense):-(bonus);
+!!UN:C(defenseAddress)/4/(defense);
+!!VRi^PowerSpells_TeleportDefense_%(stack)^:S0;
+
+** take the Defense back from every stack that lost the buff (expired, dispelled, Anti-Magic)
+!?FU(PowerSpells_SyncTeleport);
+!!UN:C6919200/4/?(combatManager:y);
+!!re (stack:y)/0/41;
+  !!if&i^PowerSpells_TeleportDefense_%(stack)^>0;
+    !!VR(durationAddress:y):S(stack) *1352 +(combatManager) +21708 +660;     408 + 63 * 4
+    !!UN:C(durationAddress)/4/?(duration:y);
+    !!if&(duration)<=0;
+      !!FU(PowerSpells_RemoveTeleportDefense):P(stack);
+    !!en;
+  !!en;
+!!en;
+
+** its turn has come again: one round has passed since the cast
+!?FU(OnBeforeBattleAction);
+!!VR(stack:y):Si^battle_current_stack^;
+!!FU|(stack)<0/(stack)>41:E;
+!!UN:C6919200/4/?(combatManager:y);
+!!VR(army:y):S(stack) *1352 +(combatManager) +21708;
+!!VR(durationAddress:y):S(army) +660;
+!!UN:C(durationAddress)/4/?(duration:y);
+!!if&(duration)=1;
+  !!VR(savedV1:y):Sv1;
+  !!SN:E4473392/2/(army)/(SPELL_TELEPORT);                          CancelIndividualSpell (00444230)
+  !!VRv1:S(savedV1);
+!!en;
+!!FU(PowerSpells_SyncTeleport):P;
+
+!?BG1;
+!!FU(PowerSpells_SyncTeleport):P;
+
+** ===================== FORGETFULNESS: -3 Defense at 15 power, -3 Attack at 30, no retaliation at 45 =====================
+** Applied while the spell is on the stack (duration at +652 = 408 + 61 * 4), taken back when it ends.
+!?FU(PowerSpells_SyncForgetfulness);
+!!UN:C6919200/4/?(combatManager:y);
+!!re (stack:y)/0/41;
+  !!VR(power:y):Si^PowerSpells_ForgetPower_%(stack)^;
+  !!VR(penalty:y):Si^PowerSpells_ForgetDefense_%(stack)^;
+  !!VR(saved:y):Si^PowerSpells_ForgetRetaliations_%(stack)^;
+  !!VR(attackPenalty:y):Si^PowerSpells_ForgetAttack_%(stack)^;
+  !!if|(power)>0/(penalty)>0/(saved)>0/(attackPenalty)>0;
+    !!VR(army:y):S(stack) *1352 +(combatManager) +21708;
+    !!VR(durationAddress:y):S(army) +652;
+    !!UN:C(durationAddress)/4/?(duration:y);
+    !!VR(defenseAddress:y):S(army) +204;
+    !!UN:C(defenseAddress)/4/?(defense:y);
+    !!VR(attackAddress:y):S(army) +200;
+    !!UN:C(attackAddress)/4/?(attack:y);
+    !!VR(retaliationAddress:y):S(army) +1108;
+    !!UN:C(retaliationAddress)/4/?(retaliations:y);
+    !!if&(duration)>0;
+      !!if&(power)>=15/(penalty)=0;
+        !!VR(penalty):S3;
+        !!VR(penalty)&(defense)<3:S(defense);
+        !!VR(defense):-(penalty);
+        !!UN:C(defenseAddress)/4/(defense);
+      !!en;
+      !!if&(power)>=30/(attackPenalty)=0;
+        !!VR(attackPenalty):S3;
+        !!VR(attackPenalty)&(attack)<3:S(attack);
+        !!VR(attack):-(attackPenalty);
+        !!UN:C(attackAddress)/4/(attack);
+      !!en;
+      !!if&(power)>=45/(retaliations)>0;               a new round gives it back, so take it again
+        !!VR(saved):S(retaliations);
+        !!UN:C(retaliationAddress)/4/0;
+      !!en;
+    !!el;
+      !!if&(penalty)>0;
+        !!VR(defense):+(penalty);
+        !!UN:C(defenseAddress)/4/(defense);
+        !!VR(penalty):S0;
+      !!en;
+      !!if&(attackPenalty)>0;
+        !!VR(attack):+(attackPenalty);
+        !!UN:C(attackAddress)/4/(attack);
+        !!VR(attackPenalty):S0;
+      !!en;
+      !!if&(saved)>0/(retaliations)=0;
+        !!UN:C(retaliationAddress)/4/(saved);
+      !!en;
+      !!VR(saved):S0;
+    !!en;
+    !!VRi^PowerSpells_ForgetDefense_%(stack)^:S(penalty);
+    !!VRi^PowerSpells_ForgetRetaliations_%(stack)^:S(saved);
+    !!VRi^PowerSpells_ForgetAttack_%(stack)^:S(attackPenalty);
+  !!en;
+!!en;
+
+!?FU(OnBeforeBattleAction);
+!!FU(PowerSpells_SyncForgetfulness):P;
+
+!?BG1;
+!!FU(PowerSpells_SyncForgetfulness):P;
+
+** ===================== FORCE FIELD: every stack standing next to it gets +0..25% Health =====================
+** Stacks: 1352 bytes from combatManager + 21708; hex +56, facing +68, count +76, lost HP +88, HP +192
+** Hexes: 112 bytes from combatManager + 452; flags +16, obstacle index +20. Obstacles: 24 bytes, pointer at +81244
+** x1 = combatManager, x2 = row, x3 = column, x4 = side; sets x5 = 1 if this hex is a Force Field of that side
+!?FU(PowerSpells_IsFieldHex);
+!!VRx5:S0;
+!!FU|x2<0/x2>10/x3<0/x3>16:E;
+!!VR(address:y):Sx2 *17 +x3 *112 +x1 +468;
+!!UN:C(address)/4/?(flags:y);
+!!VR(address):+4;
+!!UN:C(address)/4/?(index:y);
+!!FU|(flags)=0/(index)<0:E;
+!!VR(address):Sx1 +81244;
+!!UN:C(address)/4/?(first:y);
+!!FU&(first)=0:E;
+!!VR(obstacle:y):S(index) *24 +(first);
+!!VR(address):S(obstacle) +4;
+!!UN:C(address)/4/?(info:y);
+!!FU&(info)<>6541080/(info)<>6541100:E;              2-hex and 3-hex Force Field
+!!VR(address):S(obstacle) +9;
+!!UN:C(address)/1/?(owner:y);
+!!VRx5&(owner)=x4:S1;
+
+** x1 = combatManager, x2 = hex, x3 = side; sets x4 = 1 if a Force Field of that side is next to the hex
+!?FU(PowerSpells_IsNextToField);
+!!VRx4:S0;
+!!FU|x2<0/x2>186:E;
+!!VR(row:y):Sx2 :17;
+!!VR(column:y):Sx2 %17;
+!!VR(parity:y):S(row) %2;
+!!VR(shift:y):S0;
+!!VR(shift)&(parity)=1:S-1;
+!!VR(left:y):S(column) -1;
+!!VR(right:y):S(column) +1;
+!!VR(up:y):S(row) -1;
+!!VR(down:y):S(row) +1;
+!!VR(diagonalLeft:y):S(column) +(shift);
+!!VR(diagonalRight:y):S(diagonalLeft) +1;
+!!VR(found:y):S0;
+!!FU(PowerSpells_IsFieldHex):Px1/(row)/(left)/x3/?(hit:y);
+!!VR(found)&(hit)=1:S1;
+!!FU(PowerSpells_IsFieldHex):Px1/(row)/(right)/x3/?(hit);
+!!VR(found)&(hit)=1:S1;
+!!FU(PowerSpells_IsFieldHex):Px1/(up)/(diagonalLeft)/x3/?(hit);
+!!VR(found)&(hit)=1:S1;
+!!FU(PowerSpells_IsFieldHex):Px1/(up)/(diagonalRight)/x3/?(hit);
+!!VR(found)&(hit)=1:S1;
+!!FU(PowerSpells_IsFieldHex):Px1/(down)/(diagonalLeft)/x3/?(hit);
+!!VR(found)&(hit)=1:S1;
+!!FU(PowerSpells_IsFieldHex):Px1/(down)/(diagonalRight)/x3/?(hit);
+!!VR(found)&(hit)=1:S1;
+!!VRx4&(found)=1:S1;
+
+!?FU(PowerSpells_SyncForceField);
+!!UN:C6919200/4/?(combatManager:y);
+!!re (stack:y)/0/41;
+  !!VR(army:y):S(stack) *1352 +(combatManager) +21708;
+  !!VR(address:y):S(army) +56;
+  !!UN:C(address)/4/?(hex:y);
+  !!VR(address):S(army) +68;
+  !!UN:C(address)/4/?(facing:y);
+  !!VR(address):S(army) +76;
+  !!UN:C(address)/4/?(count:y);
+  !!VR(address):S(army) +132;
+  !!UN:C(address)/4/?(monFlags:y);
+  !!VR(applied:y):Si^PowerSpells_FieldHealth_%(stack)^;
+  !!VR(wanted:y):S0;                                   % bonus this stack should have now
+  !!if&(count)>0;
+    !!VR(isWide:y):S(monFlags);
+    !!VR(isWide):&1;
+    !!VR(secondHex:y):S(hex) -1;                       the second hex of a two-hex stack
+    !!VR(secondHex)&(facing)=1:S(hex) +1;
+    !!re (fieldSide:y)/0/1;                            fields of both sides; the stronger bonus counts
+      !!VR(found:y):S0;
+      !!FU(PowerSpells_IsNextToField):P(combatManager)/(hex)/(fieldSide)/?(hit:y);
+      !!VR(found)&(hit)=1:S1;
+      !!if&(isWide)=1;
+        !!FU(PowerSpells_IsNextToField):P(combatManager)/(secondHex)/(fieldSide)/?(hit);
+        !!VR(found)&(hit)=1:S1;
+      !!en;
+      !!if&(found)=1;
+        !!BA:H(fieldSide)/?(heroId:y);
+        !!if&(heroId)>=0;
+          !!HE(heroId):Fd/d/?(power:y)/d;
+          !!VR(bonusPercent:y):S(power) F0/50 :2;
+          !!VR(wanted)&(bonusPercent)>(wanted):S(bonusPercent);
+        !!en;
+      !!en;
+    !!en;
+  !!en;
+  !!if|(wanted)>0/(applied)>0;
+    !!VR(healthAddress:y):S(army) +192;
+    !!UN:C(healthAddress)/4/?(health:y);
+    !!VR(baseHealth:y):S(health) -(applied);
+    !!VR(bonus:y):S(baseHealth) *(wanted) :100;
+    !!VR(bonus)&(wanted)>0/(bonus)<1:S1;
+    !!VR(newHealth:y):S(baseHealth) +(bonus);
+    !!if&(newHealth)<>(health);
+      !!UN:C(healthAddress)/4/(newHealth);
+      !!VR(address):S(army) +88;                        the top creature must keep at least 1 HP
+      !!UN:C(address)/4/?(lost:y);
+      !!if&(lost)>=(newHealth);
+        !!VR(lost):S(newHealth) -1;
+        !!UN:C(address)/4/(lost);
+      !!en;
+    !!en;
+    !!VRi^PowerSpells_FieldHealth_%(stack)^:S(bonus);
+  !!en;
+!!en;
+
+!?FU(OnBeforeBattleAction);
+!!FU(PowerSpells_SyncForceField):P;
+
+!?BG1;
+!!FU(PowerSpells_SyncForceField):P;

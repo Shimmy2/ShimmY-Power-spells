@@ -1,0 +1,38 @@
+{
+	"caption": {
+		"Cn_Simp": "",
+		"en_US": "Shimmy Power spells",
+		"ru_RU": "Shimmy Power spells",
+		"ua_UA": ""
+	},
+	"description": {
+		"full": {
+			"Cn_Simp": "",
+			"en_US": "README.md",
+			"ru_RU": "README_ru.md",
+			"ua_UA": ""
+		},
+		"short": {
+			"Cn_Simp": "",
+			"en_US": "Non-damage spells scale with Spell Power and get new effects.",
+			"ru_RU": "Заклинания без урона масштабируются от Силы магии и получают новые эффекты.",
+			"ua_UA": ""
+		}
+	},
+	"author": "Shimmy",
+	"homepage": "",
+	"icon": {
+		"file": "Shimmy Power spells.png",
+		"index": 0
+	},
+	"mod_version": "1",
+	"priority": 0,
+	"compatibility": {
+		"class": "default",
+		"entries": {}
+	},
+	"platform": "era",
+	"info_version": "1.0",
+	"plugins": {},
+	"category": "gameplay"
+}

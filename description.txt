@@ -1,0 +1,10 @@
+Shimmy Power Spells
+
+Combat spells grow stronger with your hero's Spell Power. Weak spells gain new effects, damage spells are rebalanced, and the spellbook shows the exact values for your hero.
+
+Scaling stops at 50 Spell Power (damage, healing and summoning formulas keep growing).
+
+Playing with Unlimited Luck and Morale is recommended. Without it, luck and morale are capped at +3 / -3.
+
+Compatible with Blizzard Spell, Reinforcements Spell, Rebalanced Heroes and JS - main module.
+Not compatible with Advanced Classes Mod.
