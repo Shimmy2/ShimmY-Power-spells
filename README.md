@@ -1,4 +1,4 @@
-# Shimmy Power Spells
+# ShimmY Power Spells
 
 ## Description
 Non-damage spells scale with your hero's **Spell Power**. Weak spells gain new effects, some damage spells are rebalanced, and the spellbook shows the exact values for your hero.
