@@ -1,8 +1,8 @@
 {
 	"caption": {
 		"Cn_Simp": "",
-		"en_US": "Shimmy Power spells",
-		"ru_RU": "Shimmy Power spells",
+		"en_US": "ShimmY Power spells",
+		"ru_RU": "ShimmY Power spells",
 		"ua_UA": ""
 	},
 	"description": {
@@ -19,7 +19,7 @@
 			"ua_UA": ""
 		}
 	},
-	"author": "Shimmy",
+	"author": "ShimmY",
 	"homepage": "",
 	"icon": {
 		"file": "Shimmy Power spells.png",
