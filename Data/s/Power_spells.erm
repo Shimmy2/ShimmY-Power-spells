@@ -74,7 +74,10 @@ ZVSE2
 !!re (hero:y)/0/155;
   !!HE(hero):X?(specialtyType:y)/?(specialtySpell:y);
   !!if&(specialtyType)=3/(specialtySpell)>=(SPELL_MIRTH)/(specialtySpell)<=(SPELL_MISFORTUNE);
-    !!SN:H^spec^/(hero)/2/^%T(power_spells.spec.%(specialtySpell))^;
+    !!SN&(specialtySpell)=(SPELL_MIRTH):H^spec^/(hero)/2/^%T(power_spells.spec.49)^;
+    !!SN&(specialtySpell)=(SPELL_SORROW):H^spec^/(hero)/2/^%T(power_spells.spec.50)^;
+    !!SN&(specialtySpell)=(SPELL_FORTUNE):H^spec^/(hero)/2/^%T(power_spells.spec.51)^;
+    !!SN&(specialtySpell)=(SPELL_MISFORTUNE):H^spec^/(hero)/2/^%T(power_spells.spec.52)^;
   !!en;
 !!en;
 
@@ -690,7 +693,7 @@ ZVSE2
       !!SN:T^power_spells.extra.counter^/?(firstExtra)/^percent^/(percent);
     !!en;
   !!el&(spell)=(SPELL_TELEPORT);                                    Teleport: defense bonus
-    !!VR(percent):S(power) :10;
+    !!VR(percent):S(power) :5;
     !!if&(percent)>0;
       !!SN:T^power_spells.extra.teleport_defense^/?(firstExtra)/^percent^/(percent);
     !!en;
@@ -993,7 +996,7 @@ ZVSE2
 !!VR(multiplier:y):S(percent) +100;
 !!VRx4:*(multiplier) :100;
 
-** ===================== TELEPORT: a buff with +1 Defense per 10 power =====================
+** ===================== TELEPORT: a buff with +1 Defense per 5 power =====================
 ** case 63 of combatManager::CastSpell; EDI = teleported stack, ESI = spell level.
 ** The buff is a normal spell effect (shown on the creature, counted by Bless, removable by Dispel).
 ** It lasts until the stack's turn in the next round.
@@ -1014,7 +1017,7 @@ ZVSE2
 !!UN:C(heroPointer)/26/4/?(heroId:y);
 !!HE(heroId):Fd/d/?(power:y)/d;
 !!VR(power):F0/50;
-!!VR(bonus:y):S(power) :10;
+!!VR(bonus:y):S(power) :5;
 !!FU&(bonus)<=0:E;
 !!VR(defenseAddress:y):S(targetArmy) +204;
 !!UN:C(defenseAddress)/4/?(defense:y);
