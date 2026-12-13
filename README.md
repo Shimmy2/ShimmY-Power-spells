@@ -80,7 +80,7 @@ Heroes specializing in luck or morale spells get +2 more at Basic and +1 more at
     - Advanced: same as Basic
     - Expert: same as Basic, all enemy units
 - **Teleport**: Defense buff until the unit's next turn, can be dispelled
-    - All levels: +0 -> 5 Defense
+    - All levels: +0 -> 10 Defense
 - **Force Field**: any creature next to it, friend or enemy, gets more Health
     - All levels: +0 -> 25%
 - **Clone**: the clone survives one hit; later you get two clones that die from one hit
