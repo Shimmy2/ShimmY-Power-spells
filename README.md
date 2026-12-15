@@ -11,103 +11,103 @@ Playing with **Unlimited Luck and Morale** is recommended. Without it, luck and 
 
 ## Buffs and debuffs
 
-- **Shield**
-    - Basic: 13 -> 20%
-    - Advanced / Expert: 25 -> 40%
-- **Air Shield**
-    - Basic: 20 -> 35%
-    - Advanced / Expert: 40 -> 65%
-- **Protection from Air / Fire / Water / Earth**
-    - Basic: 25 -> 50%
-    - Advanced / Expert: 50 -> 75%
-- **Fire Shield**
-    - Basic: 20 -> 30%
-    - Advanced: 25 -> 40%
-    - Expert: 30 -> 50%
-- **Magic Mirror (mass at Expert)**
-    - Basic: 25 -> 40%
-    - Advanced / Expert: 40 -> 65%
-- **Bloodlust, Precision, Stone Skin, Weakness**
-    - Basic: 2 at 0, 3 at 10, 4 at 25, 5 at 40
-    - Advanced / Expert: 5 -> 10
-- **Prayer**
-    - Basic: 2 at 0, 3 at 25, 4 at 50
-    - Advanced / Expert: 3 -> 6
-- **Haste**
-    - Basic: 2 at 0, 3 at 10, 4 at 30, 5 at 50
-    - Advanced / Expert: 4 -> 9
-- **Slow**
-    - Basic: 20 -> 35%
-    - Advanced / Expert: 40 -> 65%, then +1 speed
-- **Disrupting Ray**
-    - Basic: 2 at 0, 3 at 15, 4 at 30, 5 at 45
-    - Advanced: 3 at 0, 4 at 15, 5 at 30, 6 at 45
-    - Expert: 4 at 0, 5 at 15, 6 at 30, 7 at 45
-- **Mirth, Sorrow, Fortune, Misfortune**
-    - Basic: 1 at 0, 2 at 20, 3 at 40
-    - Advanced / Expert: 2 at 0, 3 at 20, 4 at 40
+- **Shield**  
+  Basic: 13 -> 20%  
+  Advanced / Expert: 25 -> 40%
+- **Air Shield**  
+  Basic: 20 -> 35%  
+  Advanced / Expert: 40 -> 65%
+- **Protection from Air / Fire / Water / Earth**  
+  Basic: 25 -> 50%  
+  Advanced / Expert: 50 -> 75%
+- **Fire Shield**  
+  Basic: 20 -> 30%  
+  Advanced: 25 -> 40%  
+  Expert: 30 -> 50%
+- **Magic Mirror (mass at Expert)**  
+  Basic: 25 -> 40%  
+  Advanced / Expert: 40 -> 65%
+- **Bloodlust, Precision, Stone Skin, Weakness**  
+  Basic: 2 at 0, 3 at 10, 4 at 25, 5 at 40  
+  Advanced / Expert: 5 -> 10
+- **Prayer**  
+  Basic: 2 at 0, 3 at 25, 4 at 50  
+  Advanced / Expert: 3 -> 6
+- **Haste**  
+  Basic: 2 at 0, 3 at 10, 4 at 30, 5 at 50  
+  Advanced / Expert: 4 -> 9
+- **Slow**  
+  Basic: 20 -> 35%  
+  Advanced / Expert: 40 -> 65%, then +1 speed
+- **Disrupting Ray**  
+  Basic: 2 at 0, 3 at 15, 4 at 30, 5 at 45  
+  Advanced: 3 at 0, 4 at 15, 5 at 30, 6 at 45  
+  Expert: 4 at 0, 5 at 15, 6 at 30, 7 at 45
+- **Mirth, Sorrow, Fortune, Misfortune**  
+  Basic: 1 at 0, 2 at 20, 3 at 40  
+  Advanced / Expert: 2 at 0, 3 at 20, 4 at 40
 
 Heroes specializing in luck or morale spells get +2 more at Basic and +1 more at Advanced / Expert.
 
 ## New effects
-- **Bless / Curse**: Bless also deals more damage for each other positive spell on the unit; Curse deals less for each other negative one
-    - Basic: 5% per spell at 20 SP
-    - Advanced / Expert: 5% per spell at 20 SP, 10% at 40 SP
-- **Bless / Curse**: damage above maximum (Bless) or below minimum (Curse)
-    - Basic: +/-1 at 40 SP
-    - Advanced / Expert: +/-1 at 10, +/-2 at 30, +/-3 at 50 SP
-- **Slayer (mass at Expert)**: extra damage against any enemy. Specialists get more per hero level
-    - Basic: +9 -> 14% damage
-    - Advanced / Expert: +18 -> 28% damage
-- **Frenzy**: how much of the unit's Defense becomes Attack (grows up to 30 SP)
-    - Basic: 90 -> 120%
-    - Advanced: 135 -> 180%
-    - Expert: 180 -> 240%
-- **Frenzy**: the unit returns after attacking (40 SP), the enemy cannot retaliate (50 SP)
-    - All levels: 40 and 50 SP
-- **Berserk**: the berserked unit deals less damage
-    - All levels: 50 -> 0% less
-- **Counterstrike**: extra retaliations each round
-    - Basic: +1 at 0, +2 at 30 SP
-    - Advanced: +2 at 0, +3 at 20, +4 at 40 SP
-    - Expert: same as Advanced, all your units
-- **Counterstrike**: retaliation hits harder
-    - Basic: +10% at 15, +20% at 45 SP
-    - Advanced: +10% at 10, +20% at 30, +30% at 50 SP
-    - Expert: same as Advanced
-- **Forgetfulness**: the unit also gets weaker (mass only at Expert)
-    - Basic: -3 Defense at 15, -3 Attack at 30, no retaliation at 45 SP
-    - Advanced: same as Basic
-    - Expert: same as Basic, all enemy units
-- **Teleport**: Defense buff until the unit's next turn, can be dispelled
-    - All levels: +0 -> 10 Defense
-- **Force Field**: any creature next to it, friend or enemy, gets more Health
-    - All levels: +0 -> 25%
-- **Clone**: the clone survives one hit; later you get two clones that die from one hit
-    - Basic: one hit more at 25 SP, two clones at 50 SP
-    - Advanced / Expert: same as Basic
-- **Anti-Magic**: your helpful spells still work on the protected unit
-    - All levels: at 40 SP
-- **Dispel**: your curses stay on enemies
-    - Basic: -
-    - Advanced: at 30 SP
-    - Expert: at 20 SP
-- **Dispel**: your buffs stay on your units
-    - All levels: at 40 SP
+- **Bless / Curse**: Bless also deals more damage for each other positive spell on the unit; Curse deals less for each other negative one  
+  Basic: 5% per spell at 20 SP  
+  Advanced / Expert: 5% per spell at 20 SP, 10% at 40 SP
+- **Bless / Curse**: damage above maximum (Bless) or below minimum (Curse)  
+  Basic: +/-1 at 40 SP  
+  Advanced / Expert: +/-1 at 10, +/-2 at 30, +/-3 at 50 SP
+- **Slayer (mass at Expert)**: extra damage against any enemy. Specialists get more per hero level  
+  Basic: +9 -> 14% damage  
+  Advanced / Expert: +18 -> 28% damage
+- **Frenzy**: how much of the unit's Defense becomes Attack (grows up to 30 SP)  
+  Basic: 90 -> 120%  
+  Advanced: 135 -> 180%  
+  Expert: 180 -> 240%
+- **Frenzy**: the unit returns after attacking (40 SP), the enemy cannot retaliate (50 SP)  
+  All levels: 40 and 50 SP
+- **Berserk**: the berserked unit deals less damage  
+  All levels: 50 -> 0% less
+- **Counterstrike**: extra retaliations each round  
+  Basic: +1 at 0, +2 at 30 SP  
+  Advanced: +2 at 0, +3 at 20, +4 at 40 SP  
+  Expert: same as Advanced, all your units
+- **Counterstrike**: retaliation hits harder  
+  Basic: +10% at 15, +20% at 45 SP  
+  Advanced: +10% at 10, +20% at 30, +30% at 50 SP  
+  Expert: same as Advanced
+- **Forgetfulness**: the unit also gets weaker (mass only at Expert)  
+  Basic: -3 Defense at 15, -3 Attack at 30, no retaliation at 45 SP  
+  Advanced: same as Basic  
+  Expert: same as Basic, all enemy units
+- **Teleport**: Defense buff until the unit's next turn, can be dispelled  
+  All levels: +0 -> 10 Defense
+- **Force Field**: any creature next to it, friend or enemy, gets more Health  
+  All levels: +0 -> 25%
+- **Clone**: the clone survives one hit; later you get two clones that die from one hit  
+  Basic: one hit more at 25 SP, two clones at 50 SP  
+  Advanced / Expert: same as Basic
+- **Anti-Magic**: your helpful spells still work on the protected unit  
+  All levels: at 40 SP
+- **Dispel**: your curses stay on enemies  
+  Basic: -  
+  Advanced: at 30 SP  
+  Expert: at 20 SP
+- **Dispel**: your buffs stay on your units  
+  All levels: at 40 SP
 
 ## Duration, number and walls
-- **Blind, Hypnotize**: now last fewer turns
-    - Basic: 2 turns at 0, 3 at 40 SP
-    - Advanced: 3 turns at 0, 4 at 25, 5 at 50 SP
-    - Expert: 4 turns at 0, 5 at 15, 6 at 30, 7 at 45 SP
-- **Land Mine, Quicksand**: how many appear
-    - Basic: 4 at 0, 5 at 30 SP
-    - Advanced: 6 at 0, 7 at 25, 8 at 50 SP
-    - Expert: 8 at 0, 9 at 15, 10 at 30, 11 at 45 SP
-- **Earthquake**: walls hit x damage
-    - Basic: 2x1 at 0, 3x1 at 25 SP
-    - Advanced: 3x1 at 0, 4x1 at 20, 4x2 at 40 SP
-    - Expert: 4x1 at 0, 5x1 at 12, 5x2 at 25, 6x2 at 37, 6x3 at 50 SP
+- **Blind, Hypnotize**: now last fewer turns  
+  Basic: 2 turns at 0, 3 at 40 SP  
+  Advanced: 3 turns at 0, 4 at 25, 5 at 50 SP  
+  Expert: 4 turns at 0, 5 at 15, 6 at 30, 7 at 45 SP
+- **Land Mine, Quicksand**: how many appear  
+  Basic: 4 at 0, 5 at 30 SP  
+  Advanced: 6 at 0, 7 at 25, 8 at 50 SP  
+  Expert: 8 at 0, 9 at 15, 10 at 30, 11 at 45 SP
+- **Earthquake**: walls hit x damage  
+  Basic: 2x1 at 0, 3x1 at 25 SP  
+  Advanced: 3x1 at 0, 4x1 at 20, 4x2 at 40 SP  
+  Expert: 4x1 at 0, 5x1 at 12, 5x2 at 25, 6x2 at 37, 6x3 at 50 SP
 
 Earthquake always hits different wall sections.
 
